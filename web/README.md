@@ -69,3 +69,4 @@ Add the same keys in **Vercel → Project → Settings → Environment Variables
 - `src/components/` — UI and page sections
 - `src/content/` — Business copy, services, pricing
 - `src/lib/integrations.ts` — Stripe / Formspree helpers
+Website maintained by GA5 Tire & Battery Inc.
