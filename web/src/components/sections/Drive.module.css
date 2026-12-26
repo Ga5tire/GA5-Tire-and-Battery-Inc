@@ -1,0 +1,82 @@
+.hero{position:relative;isolation:isolate;background:#09234b;color:white;overflow:hidden}
+.scene{position:absolute;inset:0;overflow:hidden;z-index:-1}
+.scene img{object-fit:contain}
+.scene .road{object-fit:fill}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#061e42fa 0%,#09234bdb 32%,transparent 61%);pointer-events:none}
+.wheel,.battery,.car{position:absolute}
+.wheel{width:min(27vw,32rem);aspect-ratio:1;right:8%;bottom:7%;filter:drop-shadow(0 9px 6px #00132865)}
+.wheel img{transform:rotate(var(--turn,0deg))}
+.battery{width:min(16vw,19rem);aspect-ratio:1.42;right:3%;bottom:3%;transform:translateY(calc(-1 * var(--lift,0px)));filter:drop-shadow(0 6px 5px #0006)}
+.battery img{animation:charge 3s ease-in-out infinite}
+.car{width:15%;height:16%;bottom:32%;left:100%;animation:pass 8s -2s linear infinite}
+.pause{position:absolute;bottom:10px;right:42%;z-index:2;font-size:14px;padding:10px 14px;background:#09234bdf;color:white;border-radius:30px;cursor:pointer}
+.hero[data-paused=true] *{animation-play-state:paused}
+.copy{width:48%;padding:clamp(40px,5vw,108px) 0 clamp(46px,5vw,108px) 5vw;min-height:34vw;display:grid;align-content:center;gap:22px}
+.copy h1{font:italic 950 clamp(3rem,5vw,7rem)/1 Arial,sans-serif;letter-spacing:-.055em}
+.copy em{color:#ff757a}
+.copy p,.finder p{font-size:clamp(18px,1.34vw,25px);line-height:1.5;max-width:44ch}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.actions a,.deals a{display:grid;place-items:center;text-align:center;min-height:66px;padding:10px 6px;background:white;color:#09234b;border-radius:12px;font-size:clamp(18px,1.45vw,27px);font-weight:850;transition:transform .2s,box-shadow .2s}
+.actions a:first-child{background:#c81033;color:white}
+.actions a:hover,.deals a:hover{transform:translateY(-3px);box-shadow:0 8px 20px #00143355}
+.finder{background:linear-gradient(130deg,#d3edff,#f2f8ff);color:#08254c;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:30px;align-items:center;padding:3vw max(4vw,(100vw - 1500px)/2)}
+.guide{display:grid;gap:18px}
+.guide img{width:min(31%,165px);filter:drop-shadow(0 6px 7px #16345540)}
+.finder h2{font-size:clamp(30px,3vw,56px);font-weight:900;line-height:1.08;letter-spacing:-.035em}
+.guide strong,.guide a{font-size:1.25rem;color:#ab1031}
+.guide a{font-weight:800;text-decoration:underline}
+.widget{min-width:0;background:white;border-radius:20px;box-shadow:0 12px 32px #1538601c}
+.deals{grid-column:1/-1;background:#b51030;color:white;display:flex;gap:20px;align-items:center;justify-content:space-between;padding:26px;border-radius:16px}
+.deals p{margin-top:10px;max-width:none}
+.deals a{padding-inline:22px;flex-shrink:0}
+.product{background:radial-gradient(ellipse,#adddfb,#326097 65%,#0b1f3a);position:relative;min-height:220px}
+.product img{object-fit:contain;padding:8%}
+@keyframes pass{to{left:-25%}}
+@keyframes charge{50%{filter:drop-shadow(0 0 11px #219bff)}}
+@keyframes roll{from{transform:translateX(55%) rotate(75deg)}to{transform:none}}
+@keyframes arrive{from{transform:translateY(12%)}to{transform:none}}
+@supports (animation-timeline:view()){
+.guide img,.product img{animation:roll linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+.product img{animation-name:arrive}
+}
+@media(max-width:900px){
+.scene{position:relative;z-index:auto;height:clamp(185px,46vw,340px)}
+.scene:after{background:linear-gradient(transparent 83%,#09234b)}
+.wheel{width:39vw;max-width:290px;right:10%;z-index:1}
+.battery{width:25vw;max-width:190px;z-index:1}
+.car{width:21%;animation-duration:6s}.scene .road{object-fit:cover;object-position:56% top}
+.pause{left:10px;right:auto}
+.copy{width:100%;text-align:center;padding:12px 14px 24px;gap:14px;justify-items:center}
+.copy h1{font-size:clamp(36px,10vw,56px)}
+.copy p{font-size:17px}
+.actions{width:min(100%,570px);gap:8px}
+.actions a{min-height:58px;font-size:clamp(16px,4.4vw,21px)}
+.finder{grid-template-columns:minmax(0,1fr);padding:24px 12px;gap:18px}
+.guide{grid-template-columns:1fr 1fr;align-items:start;gap:12px}
+.guide h2{grid-column:1/-1}
+.guide img{display:block;grid-column:2;grid-row:1;justify-self:end;width:62px;margin-right:12px}.guide h2{grid-row:1;align-self:center;padding-right:85px}
+.guide p{font-size:16px}
+.guide a{grid-column:1/-1;font-size:17px}
+.deals{display:grid;padding:18px}.deals .offerPhoto{width:100%;height:140px}
+}
+ .actions a,.actions a:first-child{
+  color:white;min-width:0;gap:6px;align-content:center;padding:12px 4px;
+  border:1px solid #ffffff80;box-shadow:0 6px 16px #00102d42;
+  background:radial-gradient(ellipse at top,#2d88f4,#0646a9 63%,#082c70);
+}
+.actions a:first-child{background:radial-gradient(ellipse at top,#ff6164,#cc0b2a 65%,#960822)}
+.actions img{height:clamp(56px,6vw,98px);width:auto;object-fit:contain;filter:drop-shadow(0 4px 4px #05162e70)}
+.actions a:focus-visible{outline:3px solid white;outline-offset:3px}
+.spark{position:absolute;top:-17%;width:100%;left:0;fill:none;stroke:#e4fbff;stroke-width:2;filter:drop-shadow(0 0 3px #008aff) drop-shadow(0 0 6px #005dff);animation:current 3s ease-in-out infinite}
+@keyframes current{0%,100%{opacity:.12;stroke-dasharray:5 17}50%{opacity:1;stroke-dasharray:140 1}}
+.offerPhoto{width:29%;height:165px;object-fit:cover;object-position:right;border-radius:12px}
+@media(max-width:900px){
+ .copy{position:relative;background:linear-gradient(165deg,#09234b,#143f72);padding-top:10px;gap:10px}
+ .actions a{font-size:clamp(16px,4.65vw,22px)}
+ .actions img{height:64px}
+ .guide{overflow:hidden}
+}
+@media(prefers-reduced-motion:reduce){
+.hero *,.finder *,.product img{animation:none!important;transform:none!important;transition:none!important}
+.car{left:46%}.pause{display:none}
+}

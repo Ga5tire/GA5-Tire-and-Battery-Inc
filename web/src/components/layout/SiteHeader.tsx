@@ -208,12 +208,12 @@ export function SiteHeader() {
             className="justify-self-center lg:shrink-0"
           >
             <Image
-              src="/images/ga5-header-logo.png"
+              src="/images/ga5-flame.webp"
               alt="GA5 Tire & Battery Inc."
               width={1774}
               height={887}
-              sizes="(min-width: 1024px) 170px, (min-width: 640px) 128px, 104px"
-              className="h-[3.25rem] w-auto object-contain sm:h-16 lg:h-[5rem]"
+              sizes="(min-width: 1024px) 192px, (min-width: 640px) 152px, 136px"
+              className="h-[4.25rem] w-auto object-contain sm:h-[4.75rem] lg:h-24"
               priority
             />
           </Link>
@@ -334,3 +334,4 @@ export function SiteHeader() {
     </header>
   );
 }
+

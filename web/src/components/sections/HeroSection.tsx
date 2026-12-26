@@ -1,21 +1,64 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import s from "./Drive.module.css";
 
 export function HeroSection() {
+  const [paused, setPaused] = useState(false);
+  const scene = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = scene.current;
+    if (!el || paused) return;
+    let frame = 0;
+    function draw() {
+      frame = 0;
+      if (!el) return;
+      const { top, height } = el.getBoundingClientRect();
+      const progress = Math.max(0, Math.min(1, -top / height));
+      el.style.setProperty("--turn", progress * 210 + "deg");
+      el.style.setProperty("--lift", progress * 32 + "px");
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(draw);
+    }
+    draw();
+    window.addEventListener("scroll", schedule, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, [paused]);
+
   return (
-    <section className="relative isolate overflow-hidden bg-sky-50 text-[#09234b]">
-      <Image src="/images/daytime-drive.webp" alt="" width={2172} height={724} priority sizes="100vw"
-        className="w-full object-cover object-right max-md:h-44 md:absolute md:inset-0 md:-z-10 md:h-full" />
-      <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-white via-white/75 to-transparent md:block" />
-      <div className="mx-auto flex max-w-screen-2xl items-center px-6 py-7 md:min-h-[min(33vw,620px)] md:px-[5%]">
-        <div>
-          <h1 className="text-4xl font-black italic leading-tight tracking-tight md:text-[clamp(2rem,4vw,4.5rem)]">
-            Find your tires.<br /><span className="text-[#be1231]">Power your ride.</span>
-          </h1>
-          <div className="mt-6 flex flex-col gap-3 text-center font-bold sm:flex-row md:flex-col lg:flex-row">
-            <Link className="rounded-lg bg-[#be1231] px-5 py-3 text-white" href="/shop/tires">Shop Tires →</Link>
-            <Link className="rounded-lg border-2 bg-white px-5 py-3" href="/shop/batteries#battery-request">Request a Battery →</Link>
-          </div>
+    <section ref={scene} className={s.hero} data-paused={paused}>
+      <div className={s.scene}>
+        <Image src="/images/ga5-road.webp" alt="" fill priority sizes="100vw" className={s.road} />
+        <div className={s.car}><Image src="/images/ga5-car.webp" alt="" fill sizes="18vw" /></div>
+        <div className={s.wheel}><Image src="/images/ga5-wheel.webp" alt="" fill priority sizes="(max-width: 760px) 43vw, 24vw" /></div>
+        <div className={s.battery}><Image src="/images/ga5-battery.webp" alt="" fill sizes="(max-width:760px) 27vw, 15vw" />
+          <svg className={s.spark} viewBox="0 0 160 44" aria-hidden="true">
+            <path d="M24 35L44 19 51 24 76 6 70 21 88 17 99 26 116 15 135 35 M88 17L103 5 110 9"/>
+          </svg>
+        </div>
+        <button type="button" className={s.pause} onClick={() => setPaused(!paused)}>
+          {paused ? "Play motion" : "Pause motion"}
+        </button>
+      </div>
+      <div className={s.copy}>
+        <h1>Skip the shop.<br /><em>Order online.</em></h1>
+        <p>Compare tires from home. Get free nationwide shipping on eligible tires or request local battery installation.</p>
+        <div className={s.actions}>
+          <Link href="/shop/tires">
+            <Image src="/images/ga5-wheel.webp" width={96} height={96} alt="" />
+            <span>Shop Tires</span>
+          </Link>
+          <Link href="/shop/batteries">
+            <Image src="/images/ga5-battery.webp" width={132} height={88} alt="" />
+            <span>Shop Batteries</span>
+          </Link>
         </div>
       </div>
     </section>
