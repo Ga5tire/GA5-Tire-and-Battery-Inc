@@ -54,17 +54,13 @@ const categoryDetails: Record<
     description: "Delivery, tracking and product support.",
   },
 
-  "Mobile Installation & Service Coverage": {
-    title: "Mobile Installation",
+  "Installation": {
+    title: "Installation",
     image: "/images/faq-mobile-installation.png",
-    description: "Pricing, service coverage and scheduling.",
+    description: "Independent tire installers and battery appointments.",
   },
 
-  "Roadside Assistance": {
-    title: "Roadside Assistance",
-    image: "/images/faq-roadside-assistance.png",
-    description: "Unexpected vehicle assistance.",
-  },
+
 };
 
 export function FaqBrowser({
@@ -363,7 +359,7 @@ export function FaqBrowser({
               <p className="mt-3 text-sm leading-relaxed text-white/90">
                 Our customer support team is available
                 to help with product questions, orders
-                and mobile installation.
+                and battery installation.
               </p>
 
               <a
@@ -404,11 +400,11 @@ export function FaqBrowser({
                     href: "/shop/batteries",
                   },
                   {
-                    title: "Service Pricing",
-                    href: "/pricing",
+                    title: "Find a Tire Installer",
+                    href: "/installers",
                   },
                   {
-                    title: "Check Your Area",
+                    title: "Battery Coverage",
                     href: "/availability",
                   },
                   {
@@ -416,8 +412,8 @@ export function FaqBrowser({
                     href: "/deals",
                   },
                   {
-                    title: "Request Service",
-                    href: "/request",
+                    title: "Request Battery Installation",
+                    href: "/shop/batteries#battery-request",
                   },
                 ].map((link) => (
 

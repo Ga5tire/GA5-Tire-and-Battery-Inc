@@ -230,9 +230,9 @@ export function SiteHeader() {
             />
 
             <TrustLink
-              href="/services"
+              href="/installers"
               icon={<WrenchIcon />}
-              label="Mobile Installation (Select Areas)"
+              label="Find a Tire Installer"
             />
 
             <span
@@ -317,9 +317,9 @@ export function SiteHeader() {
 
         <TrustLink
           compact
-          href="/services"
+          href="/installers"
           icon={<WrenchIcon />}
-          label="Mobile Installation (Select Areas)"
+          label="Find a Tire Installer"
         />
 
         <TrustLink

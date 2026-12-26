@@ -4,10 +4,7 @@ import { openingHoursSpecification, site } from "@/content/site";
 const businessId = `${site.url}#business`;
 
 const defaultKeywords = [
-  "mobile tire service Detroit",
-  "roadside battery replacement Detroit",
-  "mobile tire change Metro Detroit",
-  "jump start Detroit",
+  "shop tires online", "battery installation",
   "GA5 Tire and Battery",
 ];
 
@@ -54,7 +51,7 @@ export function createPageMetadata({
 export const pageSeo = {
   home: {
     description:
-      "Shop tires and batteries from GA5 Tire and Battery Inc in The Box around Inkster. Free battery installation in The Box when you buy the battery from us. Tire installation is $18 to $25 per tire. Call (248) 429-7615.",
+      "Shop tires online, request a battery with installation in eligible areas or find independent tire installers.",
     path: "/",
   },
   shopTires: {
@@ -65,7 +62,7 @@ export const pageSeo = {
     keywords: [
       ...defaultKeywords,
       "buy tires Detroit",
-      "mobile tire installation Detroit",
+      "independent tire installers",
       "order tires Metro Detroit",
     ],
   },
@@ -116,32 +113,28 @@ export const pageSeo = {
   },
   contact: {
     title: "Service Area & Contact",
-    description:
-      "GA5 Tire and Battery Inc serves The Box: I-275 on the west, I-94 on the south, M-39 on the east, I-96 on the north. Call (248) 429-7615 — typically within 45 minutes from Inkster.",
+    description: "Contact GA5 for help with tire orders, delivery and battery installation requests.",
     path: "/contact",
     keywords: [
       ...defaultKeywords,
-      "mobile tire service near me Detroit",
-      "Inkster roadside assistance",
-      "The Box tire service area Inkster",
+      "GA5 customer support",
     ],
   },
   availability: {
-    title: "Check Installation Availability",
+    title: "Battery Installation Coverage",
     description:
-      "Enter your ZIP code to check GA5 Tire and Battery Inc mobile installation availability. ZIP codes in The Box can get serviced with no additional travel charge.",
+      "Check your ZIP code for mobile battery installation. Tire installation is arranged independently.",
     path: "/availability",
     keywords: [
       ...defaultKeywords,
-      "check tire installation availability",
+      "check battery installation availability",
       "ZIP code service area Detroit",
       "The Box ZIP code checker",
     ],
   },
   deals: {
     title: "Deals",
-    description:
-      "Separate tire rebate offers from GA5 Tire and Battery Inc: $100 back by mail on select Dunlop tires through December 20, 2026, and up to $200 back on Continental SecureContact AW through January 31, 2027.",
+    description: "Browse tire manufacturer rebates and qualifying battery installation offers.",
     path: "/deals",
     keywords: [
       ...defaultKeywords,
@@ -152,24 +145,24 @@ export const pageSeo = {
   faq: {
     title: "FAQ",
     description:
-      "Answers on GA5 mobile service in The Box, free battery installation inside The Box, tire installation rates, the $25 call-out, and when we charge your card.",
+      "Get help with shipping, independent tire installer searches and mobile battery installation.",
     path: "/faq",
     keywords: [
       ...defaultKeywords,
       "GA5 tire FAQ",
-      "mobile tire installation cost The Box",
+      "independent tire installation",
       "GA5 battery warranty",
     ],
   },
   about: {
     title: "About",
     description:
-      "GA5 Tire and Battery Inc sells tires online with nationwide shipping and mobile installation in select areas around Inkster.",
+      "Shop tires online nationwide or request battery installation in eligible areas.",
     path: "/about",
     keywords: [
       ...defaultKeywords,
       "GA5 Tire and Battery Inc",
-      "Inkster tire installation",
+      "online tire retailer",
     ],
   },
   partners: {

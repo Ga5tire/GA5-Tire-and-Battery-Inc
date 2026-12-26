@@ -1,12 +1,12 @@
 export const availabilityHref = "/availability";
 
 export const availabilityCopy = {
-  eyebrow: "Metro Detroit Service Coverage",
+  eyebrow: "Battery Installation Coverage",
 
-  title: "Is Mobile Installation Available Near You?",
+  title: "Is Battery Installation Available Near You?",
 
   subtitle:
-    "Check your ZIP code to explore local GA5 coverage, extended travel and service partner options.",
+    "Check your ZIP code to explore local GA5 coverage, extended travel and battery installation options.",
 
   formTitle: "Check Your ZIP Code",
 
@@ -45,7 +45,7 @@ export const availabilityCopy = {
     "Let's explore your installation options",
 
   outsideBody:
-    "This ZIP code isn't in our confirmed direct-service coverage list. Ask us about a service partner, installation resources, or possible extended travel. You can still shop tires online with nationwide delivery.",
+    "This ZIP code isn't in our confirmed direct-service coverage list. Ask GA5 whether extended travel for battery installation is available. You can still shop tires online with nationwide delivery.",
 
   reviewTitle:
     "Let's confirm your exact location",
@@ -62,7 +62,7 @@ export const availabilityCopy = {
   disclaimer:
     "ZIP code results are preliminary. GA5 confirms the physical address, suitable service location, pricing and technician availability before an appointment is scheduled.",
 
-  requestCta: "Request Service",
+  requestCta: "Request Battery Installation",
   shopCta: "Shop Tires",
   contactCta: "Contact GA5",
   mapCta: "Explore Coverage Communities",

@@ -75,7 +75,7 @@ export default function FaqPage() {
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/90 sm:text-lg">
             Get answers about shopping for tires and
             batteries, placing orders, shipping,
-            promotions and professional mobile
+            promotions and mobile battery
             installation. Our customer support team
             is here to help.
           </p>
@@ -146,7 +146,7 @@ export default function FaqPage() {
           <div className="px-5 py-5 text-center">
 
             <h2 className="font-display text-sm font-extrabold uppercase text-accent">
-              Mobile Installation
+              Battery Installation
             </h2>
 
             <p className="mt-2 text-lg font-extrabold text-primary">
@@ -195,7 +195,7 @@ export default function FaqPage() {
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/90 sm:text-base">
               Shop for your next set of tires, find a
               replacement battery or request professional
-              mobile installation.
+              battery installation.
             </p>
 
           </div>
@@ -218,10 +218,10 @@ export default function FaqPage() {
             </Link>
 
             <Link
-              href="/request"
+              href="/installers"
               className="rounded-lg border-2 border-white px-6 py-3 text-center text-sm font-extrabold text-white transition hover:bg-white hover:text-accent"
             >
-              Request Service
+              Find a Tire Installer
             </Link>
 
           </div>

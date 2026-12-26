@@ -1,7 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return ["/pricing", "/services", "/request"].map((path) => ({
+      source: path + "/:path*",
+      destination: "/installers",
+      permanent: false,
+    }));
+  },
 };
 
 export default nextConfig;

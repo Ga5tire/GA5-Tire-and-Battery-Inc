@@ -29,7 +29,7 @@ export function ContactHero() {
 
           <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/90 sm:text-base">
             Whether you're shopping for tires or batteries,
-            checking an existing order or arranging mobile
+            checking an existing order or requesting battery
             installation, our customer support team is
             here to help.
           </p>

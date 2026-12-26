@@ -103,9 +103,7 @@ export function ZipChecker({
     check(zip);
   }
 
-  const requestUrl = result?.zip
-    ? `/request?zip=${encodeURIComponent(result.zip)}#service-request`
-    : "/request#service-request";
+  const requestUrl = "/shop/batteries#battery-request";
 
   return (
     <div
@@ -139,7 +137,7 @@ export function ZipChecker({
 
         <div>
           <h2 className="font-display text-2xl font-extrabold tracking-tight text-primary">
-            {availabilityCopy.formTitle}
+            Check Battery Coverage
           </h2>
 
           <p className="mt-1 text-sm text-slate-600">
@@ -367,16 +365,16 @@ export function ZipChecker({
                       >
 
                         {result.coverage === "in-box"
-                          ? "Request Service"
+                          ? "Request Battery Installation"
                           : "Check My Address"}
 
                       </Link>
 
                       <Link
-                        href="/pricing"
+                        href="/contact"
                         className="rounded-lg border border-current px-4 py-2.5 text-sm font-bold hover:bg-white/60"
                       >
-                        View Pricing
+                        Ask About Battery Pricing
                       </Link>
 
                     </>

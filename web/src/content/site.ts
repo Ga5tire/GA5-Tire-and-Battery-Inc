@@ -6,7 +6,7 @@ export const site = {
     "Shop Tires & Batteries Online. Delivered to Your Door.",
 
   description:
-    "GA5 Tire & Battery Inc. is an online tire and automotive battery retailer offering nationwide tire delivery and convenient mobile installation in select areas. Shop leading brands, explore manufacturer rebates, and enjoy the convenience of shopping from home.",
+    "GA5 Tire & Battery Inc. is an online tire and automotive battery retailer offering nationwide tire delivery and convenient mobile battery installation in select areas. Shop leading brands, explore manufacturer rebates, and enjoy the convenience of shopping from home.",
 
   locationLabel: "Dearborn, Michigan",
   baseCity: "Dearborn",
@@ -34,7 +34,7 @@ export const site = {
     "Westland, Garden City, Inkster, Wayne, Livonia, Dearborn Heights, Redford Twp, Canton (east side), and Detroit (west side)",
 
   responseNote:
-    "Mobile installation is available by appointment in select areas throughout Metro Detroit.",
+    "Battery installation is available by appointment in select areas throughout Metro Detroit.",
 
   url: "https://www.ga5tireandbattery.com",
 
@@ -92,25 +92,12 @@ export const site = {
     },
 
     {
-      label: "Services",
-      href: "/services",
+      label: "Installation",
+      href: "/installers",
       children: [
-        {
-          label: "Mobile Installation",
-          href: "/services",
-        },
-        {
-          label: "Check Your Area",
-          href: "/availability",
-        },
-        {
-          label: "Service Pricing",
-          href: "/pricing",
-        },
-        {
-          label: "Request Service",
-          href: "/request",
-        },
+        { label: "Find a Tire Installer", href: "/installers" },
+        { label: "Battery Installation", href: "/shop/batteries#battery-request" },
+        { label: "Battery Coverage", href: "/availability" },
       ],
     },
 
@@ -147,9 +134,7 @@ export const site = {
     "/shop/tires",
     "/shop/batteries",
     "/deals",
-    "/services",
-    "/pricing",
-    "/request",
+    "/installers",
     "/availability",
     "/contact",
     "/about",
@@ -221,9 +206,9 @@ export const homeHowItWorks = [
   },
   {
     step: "3",
-    title: "Delivery or Installation",
+    title: "Tire Delivery",
     description:
-      "Choose nationwide tire delivery or local mobile installation, where available.",
+      "Choose an eligible shipping address. Arrange tire installation independently.",
   },
   {
     step: "4",
@@ -240,7 +225,7 @@ export const homeTrustPoints = [
     detail: "Straight to Your Door",
   },
   {
-    title: "Mobile Installation",
+    title: "Battery Installation",
     detail: "Available in Select Areas",
   },
   {

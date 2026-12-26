@@ -56,7 +56,7 @@ export function OrderRequestForm({
     const quantity = String(form.get("quantity") ?? "1");
     const redeemCoupon = kind === "battery" && coupon;
     const couponCode = redeemCoupon ? String(form.get("couponCode") ?? "").trim() : "";
-    const wantsInstall = install || redeemCoupon;
+    const wantsInstall = kind === "battery" && (install || redeemCoupon);
 
     const productId =
       String(form.get("productId") ?? "") ||
@@ -122,7 +122,7 @@ export function OrderRequestForm({
       zip,
       install: wantsInstall ? "yes" : "no",
       installLabel: wantsInstall
-        ? "Mobile installation requested"
+        ? "Battery installation requested"
         : "Shipping requested",
       preferredDate: "",
       preferredTime: "",
@@ -131,7 +131,7 @@ export function OrderRequestForm({
         `Vehicle or product information: ${vehicle}`,
         `ZIP code: ${zip}`,
         `Quantity: ${quantity}`,
-        `Mobile installation: ${wantsInstall ? "Yes" : "No"}`,
+        ...(kind === "battery" ? [`Battery installation: ${wantsInstall ? "Yes" : "No"}`] : []),
         ...(kind === "battery" ? [`Coupon redemption: ${redeemCoupon ? "Yes" : "No"}`, `Coupon code: ${couponCode || "Not provided"}`] : []),
       ].join("\n"),
     };
@@ -192,9 +192,9 @@ export function OrderRequestForm({
           </p>
 
           <p className="mt-2 text-sm text-muted">
-            Our team will contact you to confirm your
-            product details and available shipping or
-            installation options.
+            {kind === "battery"
+              ? "Our team will confirm your battery details and any installation request. No appointment is booked yet."
+              : "Our team will confirm your tire details and delivery options. Please arrange installation independently."}
           </p>
 
           <button
@@ -342,21 +342,13 @@ export function OrderRequestForm({
             </div>
           </div>
 
-          <label className="flex items-start gap-3 text-sm">
-            <input
-              type="checkbox"
-              checked={install || coupon}
-              disabled={coupon}
-              onChange={(event) =>
-                setInstall(event.target.checked)
-              }
-              className="mt-1"
-            />
-            <span>
-              I'm also interested in mobile installation
-              in eligible service areas.
-            </span>
-          </label>
+          {kind === "battery" && (
+            <label className="flex items-start gap-3 text-sm">
+              <input type="checkbox" checked={install || coupon} disabled={coupon}
+                onChange={(event) => setInstall(event.target.checked)} className="mt-1" />
+              <span>Request mobile battery installation. We will confirm eligibility and timing.</span>
+            </label>
+          )}
 
           {kind === "battery" && (
             <div className="space-y-3 rounded-lg border border-accent p-4">

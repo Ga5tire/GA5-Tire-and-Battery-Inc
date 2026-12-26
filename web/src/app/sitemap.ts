@@ -8,6 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: path === "/" ? site.url : `${site.url}${path}`,
     lastModified,
     changeFrequency: path === "/" ? "weekly" : "monthly",
-    priority: path === "/" ? 1 : path === "/services" ? 0.9 : 0.8,
+    priority: path === "/" ? 1 : path === "/installers" ? 0.9 : 0.8,
   }));
 }
