@@ -13,13 +13,13 @@ export function InstallerSearch() {
           ].map(([label, query]) => (
             <a key={query} href={`https://www.google.com/maps/search/?api=1&query=${query}`}
               target="_blank" rel="noopener noreferrer"
-              className="rounded-lg bg-[#09234b] px-6 py-4 font-bold text-white hover:bg-[#bd1233] focus-visible:outline-2 focus-visible:outline-offset-4">
+              className="rounded-lg bg-[#09234b] px-6 py-4 text-lg font-bold text-white hover:bg-[#bd1233] focus-visible:outline-2 focus-visible:outline-offset-4">
               {label} <span aria-hidden="true">↗</span>
               <span className="sr-only"> (opens Google Maps in a new tab)</span>
             </a>
           ))}
         </div>
-        <p className="mx-auto max-w-3xl text-sm leading-6">
+        <p className="mx-auto max-w-3xl text-base leading-7">
           GA5 Tire &amp; Battery does not currently provide or schedule tire installation.
           Google Maps provides the search results. GA5 does not screen or endorse these businesses.
           Independent providers set their own prices, availability and service policies.
@@ -32,3 +32,4 @@ export function InstallerSearch() {
     </section>
   );
 }
+
