@@ -1,336 +1,131 @@
-import type { ReactNode } from "react";
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
-import { MobileNav } from "@/components/layout/MobileNav";
-import { NavLinks } from "@/components/layout/NavLinks";
 import { TireCartButton } from "@/components/layout/TireCartButton";
 
-function TruckIcon() {
-  return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      aria-hidden
-    >
-      <path d="M1 7h11v8H1zM12 10h5l3 3v2h-8z" />
-      <circle cx="6" cy="18" r="2" />
-      <circle cx="18" cy="18" r="2" />
-    </svg>
-  );
-}
+const brands = [
+  ["Michelin", "michelin"], ["Goodyear", "goodyear"],
+  ["Bridgestone", "bridgestone"], ["Continental", "continental"],
+  ["Pirelli", "pirelli"], ["Cooper", "cooper"],
+  ["Hankook", "hankook"], ["Kumho", "kumho"],
+  ["General Tire", "general"], ["Falken", "falken"], ["Dunlop", "dunlop"],
+] as const;
 
-function WrenchIcon() {
-  return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      aria-hidden
-    >
-      <path d="M14.7 6.3a4 4 0 0 0-5.6 5.6L3 18l3 3 6.1-6.1a4 4 0 0 0 5.6-5.6l-2.5 2.5-2-2z" />
-    </svg>
-  );
-}
-
-function ShieldIcon() {
-  return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      aria-hidden
-    >
-      <path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z" />
-      <path d="m9 12 2 2 4-4" />
-    </svg>
-  );
-}
-
-function TagIcon() {
-  return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      aria-hidden
-    >
-      <path d="M20 13.5 12.5 21a2 2 0 0 1-2.8 0L3 14.3V4h10.3z" />
-      <circle cx="8" cy="8" r="1" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
-function PhoneIcon() {
-  return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      aria-hidden
-    >
-      <path d="M6 3h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z" />
-    </svg>
-  );
-}
-
-function SearchIcon() {
-  return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      aria-hidden
-    >
-      <circle cx="11" cy="11" r="7" />
-      <path d="m20 20-3.5-3.5" />
-    </svg>
-  );
-}
-
-function TrustLink({
-  href,
-  label,
-  icon,
-  compact = false,
-}: {
-  href: string;
-  label: ReactNode;
-  icon: ReactNode;
-  compact?: boolean;
-}) {
-  return (
-    <Link
-      href={href}
-      className={
-        compact
-          ? "flex min-w-0 items-center gap-1.5 text-[10px] font-bold leading-tight text-primary transition-colors hover:text-accent"
-          : "flex w-[9.25rem] shrink-0 items-center gap-2 px-3 text-[12px] font-extrabold leading-[1.15] text-primary transition-colors hover:text-accent"
-      }
-    >
-      <span className="shrink-0 text-accent">
-        {icon}
-      </span>
-
-      <span className={compact ? "min-w-0" : "whitespace-normal"}>
-        {label}
-      </span>
-    </Link>
-  );
-}
-
-function FreeShippingLink({
-  compact = false,
-}: {
-  compact?: boolean;
-}) {
-  return (
-    <Link
-      href="/shop/tires"
-      className={
-        compact
-          ? "flex min-w-0 items-center gap-1.5"
-          : "flex shrink-0 items-center gap-2.5 px-3"
-      }
-    >
-      <span className="shrink-0 text-accent">
-        <TruckIcon />
-      </span>
-
-      <span className="min-w-0">
-        <span
-          className={
-            compact
-              ? "block text-[11px] font-extrabold leading-tight text-accent"
-              : "block text-[15px] font-extrabold leading-tight text-accent"
-          }
-        >
-          FREE SHIPPING
-        </span>
-
-        <span
-          className={
-            compact
-              ? "block text-[9px] font-bold leading-tight text-primary"
-              : "block text-[11px] font-bold leading-tight text-primary"
-          }
-        >
-          Nationwide Tire Delivery
-        </span>
-
-        <span className="block text-[9px] font-medium leading-tight text-muted">
-          Eligible tire orders
-        </span>
-      </span>
-    </Link>
-  );
-}
+const links = [
+  ["Home", "/"], ["Shop Tires", "/shop/tires"],
+  ["Shop Batteries", "/shop/batteries"], ["Deals & Rebates", "/deals"],
+  ["Installer Opportunities", "/partners"], ["FAQ", "/faq"],
+  ["About Us", "/about"], ["Contact Us", "/contact"],
+] as const;
 
 export function SiteHeader() {
+  const [panel, setPanel] = useState<"menu" | "brands" | null>(null);
+  const header = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const brandButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!panel) return;
+    function outside(event: Event) {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) {
+        setPanel(null);
+      }
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setPanel(null);
+        (panel === "menu" ? menuButton : brandButton).current?.focus();
+      }
+    }
+    function closeOnResize() { setPanel(null); }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", escape);
+    window.addEventListener("resize", closeOnResize);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", escape);
+      window.removeEventListener("resize", closeOnResize);
+    };
+  }, [panel]);
+
+  const close = () => setPanel(null);
   return (
-    <header className="sticky top-0 z-50 border-b border-primary/10 bg-white shadow-sm">
-
-      {/* MAIN HEADER */}
-
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2 py-2 lg:flex lg:gap-4">
-
-          {/* MOBILE MENU */}
-
-          <div className="lg:hidden">
-            <MobileNav />
-          </div>
-
-          {/* GA5 COMPANY LOGO */}
-
-          <Link
-            href="/"
-            aria-label="GA5 Tire and Battery Home"
-            className="justify-self-center lg:shrink-0"
-          >
-            <Image
-              src="/images/ga5-header-logo.png"
-              alt="GA5 Tire & Battery Inc."
-              width={1774}
-              height={887}
-              sizes="(min-width: 1024px) 170px, (min-width: 640px) 128px, 104px"
-              className="h-[3.25rem] w-auto object-contain sm:h-16 lg:h-[5rem]"
-              priority
-            />
-          </Link>
-
-          {/* DESKTOP TRUST INFORMATION */}
-
-          <div className="hidden items-center lg:flex">
-
-            <FreeShippingLink />
-
-            <span
-              className="h-8 w-px bg-primary/20"
-              aria-hidden
-            />
-
-            <TrustLink
-              href="/services"
-              icon={<WrenchIcon />}
-              label="Mobile Installation (Select Areas)"
-            />
-
-            <span
-              className="h-8 w-px bg-primary/20"
-              aria-hidden
-            />
-
-            <TrustLink
-              href="/shop/tires"
-              icon={<ShieldIcon />}
-              label="Quality Tires & Batteries"
-            />
-
-          </div>
-
-          {/* CUSTOMER CONTACT AND SHOPPING CART */}
-
-          <div className="flex items-center justify-end gap-1 sm:gap-3 lg:ml-auto lg:gap-0">
-
-            <span
-              className="mx-3 hidden h-8 w-px bg-primary/20 lg:block"
-              aria-hidden
-            />
-
-            <a
-              href={site.phoneHref}
-              className="hidden items-center gap-2 text-primary transition-colors hover:text-accent lg:flex"
-            >
-              <span className="text-accent">
-                <PhoneIcon />
-              </span>
-
-              <span>
-                <span className="block text-base font-extrabold leading-none">
-                  {site.phone}
-                </span>
-
-                <span className="text-[11px] font-semibold text-muted">
-                  Call or Text
-                </span>
-              </span>
-            </a>
-
-            <span
-              className="mx-3 hidden h-8 w-px bg-primary/20 lg:block"
-              aria-hidden
-            />
-
-            <Link
-              href="/shop/tires#tire-search"
-              className="inline-flex h-11 w-11 items-center justify-center text-primary transition-colors hover:text-accent lg:hidden"
-              aria-label="Search tires"
-            >
-              <SearchIcon />
-            </Link>
-
-            <TireCartButton iconOnly />
-
-          </div>
+    <header ref={header} className="sticky top-0 z-50 border-b border-slate-200 bg-white text-[#071e46] shadow-sm">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:px-6">
+        <Link href="/" aria-label="GA5 Tire and Battery Home" onClick={close} className="shrink-0">
+          <Image
+            src="/images/ga5-header-logo.png.png"
+            alt="GA5 Tire & Battery Inc."
+            width={1774}
+            height={887}
+            sizes="(min-width:1024px) 192px, (min-width:640px) 152px, 116px"
+            className="h-auto w-[116px] object-contain sm:w-[152px] lg:w-[192px]"
+            priority
+          />
+        </Link>
+        <Link href="/shop/tires" onClick={close} className="hidden text-center md:block">
+          <span className="block text-sm font-extrabold uppercase text-red-700">Free nationwide tire shipping</span>
+          <span className="text-xs text-slate-600">On eligible tire orders</span>
+        </Link>
+        <div className="flex items-center gap-1 sm:gap-5">
+          <a href={site.phoneHref} onClick={close} className="whitespace-nowrap text-center text-xs font-bold sm:text-base">
+            {site.phone}
+            <span className="block text-xs font-medium text-slate-600">Call or Text</span>
+          </a>
+          <div onClickCapture={close}><TireCartButton iconOnly /></div>
         </div>
       </div>
-
-      {/* CENTERED DESKTOP NAVIGATION */}
-
-      <div className="hidden bg-primary lg:block">
-
-        <NavLinks
-          menus
-          className="mx-auto flex max-w-7xl items-stretch justify-center overflow-visible px-2"
-          linkClassName="shrink-0 px-4 py-3 text-[13px] xl:px-5 xl:text-sm"
-          activeClassName="bg-accent text-white"
-          inactiveClassName="text-white hover:bg-white/10"
-        />
-
+      <div className="bg-[#071e46] text-white">
+        <div className="mx-auto flex max-w-7xl items-stretch justify-center text-sm font-bold">
+          <Link href="/shop/tires#tire-search" onClick={close} className="flex flex-1 items-center justify-center px-1 py-3 text-xs sm:text-sm lg:hidden">
+            Shop Tires
+          </Link>
+          <button
+            type="button" ref={brandButton} aria-expanded={panel === "brands"}
+            aria-controls="ga5-brand-list"
+            onClick={() => setPanel(panel === "brands" ? null : "brands")}
+            className="cursor-pointer bg-red-700 px-3 py-3 text-xs font-bold hover:bg-red-800 sm:px-5 sm:text-sm"
+          >
+            Shop Tires by Brand <span aria-hidden="true">{panel === "brands" ? "▴" : "▾"}</span>
+          </button>
+          <button
+            type="button" ref={menuButton} aria-expanded={panel === "menu"}
+            aria-controls="ga5-main-links"
+            onClick={() => setPanel(panel === "menu" ? null : "menu")}
+            className="flex-1 cursor-pointer px-1 py-3 text-xs sm:text-sm lg:hidden"
+          >
+            {panel === "menu" ? "Close" : "☰ Menu"}
+          </button>
+          <nav id="ga5-main-links" aria-label="Main"
+            className={(panel === "menu" ? "flex" : "hidden") + " absolute inset-x-0 top-full max-h-[60dvh] flex-col overflow-auto bg-[#071e46] shadow-lg lg:static lg:flex lg:max-h-none lg:flex-row lg:flex-wrap lg:justify-center lg:shadow-none"}>
+            {links.map(([label, href]) => (
+              <Link key={href} href={href} onClick={close}
+                className="flex items-center px-4 py-3 hover:bg-white/15 lg:px-2 lg:text-xs xl:px-3 xl:text-sm">
+                {label}
+              </Link>
+            ))}
+          </nav>
+        </div>
       </div>
-
-      {/* MOBILE PROMOTIONAL INFORMATION */}
-
-      <div className="grid grid-cols-3 gap-2 border-t border-primary/10 px-3 py-2 lg:hidden">
-
-        <FreeShippingLink compact />
-
-        <TrustLink
-          compact
-          href="/services"
-          icon={<WrenchIcon />}
-          label="Mobile Installation (Select Areas)"
-        />
-
-        <TrustLink
-          compact
-          href="/deals"
-          icon={<TagIcon />}
-          label="Deals & Rebates"
-        />
-
-      </div>
-
+      <nav id="ga5-brand-list" aria-label="Tire brands" hidden={panel !== "brands"}
+        className="absolute inset-x-0 top-full max-h-[60dvh] overflow-auto bg-white shadow-lg">
+        <div className="mx-auto grid max-w-5xl grid-cols-2 gap-1 p-3 sm:grid-cols-3 lg:grid-cols-4">
+          {brands.map(([name, slug]) => (
+            <Link key={slug} href={"/shop/tires?brand=" + slug} onClick={close}
+              className="rounded px-3 py-3 text-sm font-semibold hover:bg-slate-100 hover:text-red-700">
+              {name}
+            </Link>
+          ))}
+          <Link href="/shop/tires" onClick={close} className="px-3 py-3 text-sm font-bold text-red-700">
+            All Tires →
+          </Link>
+        </div>
+      </nav>
     </header>
   );
 }
