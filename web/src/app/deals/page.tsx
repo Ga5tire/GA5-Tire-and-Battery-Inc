@@ -3,13 +3,13 @@ import Link from "next/link";
 import { TireSearchWidget } from "@/components/sections/shop/TireSearchWidget";
 import {
   pricingCopy,
-  mountBalanceTiers,
+
   mobileServiceFeeAmount,
   batteryInstallationPromo,
 } from "@/content/pricing";
 import { site } from "@/content/site";
 import { getActiveTireOffers } from "@/content/tireOffers";
-import { requestHref } from "@/lib/requestLinks";
+
 import { createPageMetadata, pageSeo } from "@/lib/seo";
 
 // Evaluate the advertised offer dates on each page request.
@@ -126,7 +126,7 @@ const rebateFaqs = [
 
 export default function DealsPage() {
   const activeOffers = getActiveTireOffers();
-  const fourTirePackage = mountBalanceTiers[3];
+
 
   return (
     <div style={{ background: "#FFFFFF", color: "#0B1D35" }}>
@@ -219,11 +219,11 @@ export default function DealsPage() {
             </p>
 
             <h2 className="mt-3 text-3xl font-black text-[#0B1D35] sm:text-5xl">
-              Featured Deals & Installation Offers
+              Featured Rebates & Battery Offers
             </h2>
 
             <p className="mx-auto mt-4 max-w-3xl text-lg leading-relaxed text-[#34465B]">
-              Explore manufacturer rebates and GA5 installation promotions.
+              Explore manufacturer rebates and GA5 battery offers.
               Always confirm offer availability, product eligibility and
               purchase requirements before placing your order.
             </p>
@@ -235,7 +235,7 @@ export default function DealsPage() {
                 No manufacturer rebates are currently listed.
               </p>
               <p className="mt-2 text-sm text-muted">
-                Check back for new offers or explore the GA5 installation promotions below.
+                Check back for new offers or explore the GA5 battery offers below.
               </p>
             </div>
           )}
@@ -305,66 +305,6 @@ export default function DealsPage() {
               </article>
             ))}
 
-            {/* FOUR-TIRE INSTALLATION OFFER */}
-
-            <article className="flex flex-col overflow-hidden rounded-2xl border border-[#CBD5E1] bg-white shadow-md">
-              <div className="bg-[#CF1235] px-6 py-4 text-center">
-                <p className="text-sm font-black uppercase tracking-wider text-white">
-                  GA5 Installation Offer
-                </p>
-              </div>
-
-              <img
-                src="/images/pricing-four-tires.png"
-                alt="Four tires ready for professional installation"
-                className="aspect-[16/10] w-full object-cover"
-                loading="lazy"
-              />
-
-              <div className="flex flex-1 flex-col p-7">
-                <h3 className="text-2xl font-black text-primary">
-                  Four-Tire Installation
-                </h3>
-                <p className="mt-4 text-4xl font-black text-[#B91030]">
-                  ${fourTirePackage.installation}
-                </p>
-                <p className="mt-3 text-base leading-relaxed text-[#34465B]">
-                  Standard mounting, balancing and installation of four tires.
-                </p>
-
-                <div className="my-5 rounded-lg bg-surface-muted p-4 text-sm">
-                  <p className="flex justify-between gap-2 text-primary">
-                    <span>Mobile service fee</span>
-                    <strong>${mobileServiceFeeAmount}</strong>
-                  </p>
-                  <p className="mt-3 border-t border-primary/10 pt-3 font-bold text-primary">
-                    Starting service total
-                  </p>
-                  <p className="mt-1 text-3xl font-black text-[#B91030]">
-                    ${fourTirePackage.total}
-                  </p>
-                  <p className="mt-3 font-bold text-primary">
-                    Tires sold separately.
-                  </p>
-                  <p className="mt-2 text-xs leading-relaxed text-muted">
-                    Additional travel or nonstandard service charges may apply.
-                  </p>
-                </div>
-
-                <Link
-                  href={requestHref("mount-balance", { quantity: 4 }) + "#service-request"}
-                  className="mt-auto block rounded-lg bg-[#CF1235] px-6 py-4 text-center font-extrabold text-white hover:opacity-90"
-                >
-                  Request Installation
-                </Link>
-                <Link
-                  href="/shop/tires"
-                  className="mt-3 block rounded-lg border border-primary/20 px-6 py-3 text-center font-bold text-primary hover:bg-surface-muted"
-                >
-                  Shop Tires
-                </Link>
-              </div>
-            </article>
 
             {/* QUALIFYING BATTERY PURCHASE OFFER */}
 
@@ -422,7 +362,7 @@ export default function DealsPage() {
                   href="/availability"
                   className="mt-3 block rounded-lg border border-primary/20 px-6 py-3 text-center font-bold text-primary hover:bg-surface-muted"
                 >
-                  Check Your Area
+                  Check Battery Coverage
                 </Link>
               </div>
             </article>
@@ -762,7 +702,7 @@ export default function DealsPage() {
             <p className="mt-5 text-lg leading-relaxed text-[#DCE5F0]">
               Shop online without visiting a traditional tire store.
               Enjoy free nationwide shipping on eligible tire orders,
-              or explore mobile tire and battery installation in
+              or request mobile battery installation in
               select Metro Detroit areas.
             </p>
 

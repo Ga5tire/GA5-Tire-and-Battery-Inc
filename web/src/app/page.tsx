@@ -2,10 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { HomeBrandRow } from "@/components/sections/HomeBrandRow";
-import { HomeHowItWorks } from "@/components/sections/HomeHowItWorks";
-import { HomeServicesStrip } from "@/components/sections/HomeServicesStrip";
+import { InstallerSearch } from "@/components/sections/InstallerSearch";
+
 import { HomeTireSearch } from "@/components/sections/HomeTireSearch";
-import { HomeTrustBar } from "@/components/sections/HomeTrustBar";
+
 import { createPageMetadata, pageSeo } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
@@ -19,6 +19,11 @@ export default function HomePage() {
       {/* EXISTING HOMEPAGE HERO */}
 
       <HeroSection />
+      <div id="brands" className="mx-auto max-w-7xl scroll-mt-36 py-6">
+        <HomeBrandRow />
+      </div>
+      <HomeTireSearch />
+      <InstallerSearch />
 
       {/* BATTERY COUPON REDEMPTION BANNER */}
 
@@ -71,7 +76,7 @@ export default function HomePage() {
                 href="/availability"
                 className="inline-flex min-h-[54px] w-full items-center justify-center rounded-lg border-2 border-white px-6 py-3 text-center text-sm font-bold text-white transition hover:bg-white/10 sm:w-auto"
               >
-                Check Your Area
+                Check Battery Coverage
               </Link>
 
             </div>
@@ -102,27 +107,6 @@ export default function HomePage() {
 
       </section>
 
-      {/* EXISTING HOMEPAGE FEATURES */}
-
-      <section className="px-4 pb-6 sm:px-6 sm:pb-10 lg:px-8">
-
-        <div className="mx-auto max-w-6xl rounded-2xl border border-primary/10 bg-white shadow-sm">
-
-          <HomeTrustBar />
-
-          <HomeServicesStrip />
-
-          <HomeBrandRow />
-
-        </div>
-
-      </section>
-
-      {/* EXISTING TIRE SEARCH AND SHOPPING INFORMATION */}
-
-      <HomeTireSearch />
-
-      <HomeHowItWorks />
 
       {/* EMPLOYMENT AND INSTALLER OPPORTUNITIES */}
 
@@ -141,7 +125,7 @@ export default function HomePage() {
           <div className="flex flex-col justify-center p-6 sm:p-9">
 
             <p className="text-xs font-extrabold uppercase tracking-[0.15em] text-white/80">
-              Employment & Partnerships
+              Independent Installer Recruitment
             </p>
 
             <div className="mt-3 h-1 w-14 rounded-full bg-accent" />
@@ -151,11 +135,7 @@ export default function HomePage() {
             </h2>
 
             <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/90 sm:text-base">
-              Interested in working directly for GA5
-              or becoming an independent installation
-              partner? Explore current and future
-              opportunities as we continue to develop
-              our automotive service network.
+              Run a tire shop or mobile installation business? Apply to join our future installer network.
             </p>
 
             <div className="mt-6">

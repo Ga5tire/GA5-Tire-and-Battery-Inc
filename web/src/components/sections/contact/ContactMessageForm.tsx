@@ -16,7 +16,8 @@ const contactTopics = [
   "Existing Order",
   "Shipping & Delivery",
   "Returns & Warranties",
-  "Mobile Installation",
+  "Battery Installation",
+  "Finding a Tire Installer",
   "Payments & Special Offers",
   "Other",
 ] as const;
@@ -475,13 +476,13 @@ export function ContactMessageForm() {
 
         <p className="mt-6 text-center text-sm text-muted">
 
-          Need help with scheduling an installation?{" "}
+          Need help finding a tire installer?{" "}
 
           <a
-            href="/request"
+            href="/installers"
             className="font-extrabold text-accent hover:underline"
           >
-            Request Service
+            Search for Tire Installers
           </a>
 
           {" · "}

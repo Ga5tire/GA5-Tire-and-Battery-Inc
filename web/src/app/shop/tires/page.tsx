@@ -1,3 +1,5 @@
+import { InstallerSearch } from "@/components/sections/InstallerSearch";
+import { HomeBrandRow } from "@/components/sections/HomeBrandRow";
 import Link from "next/link";
 import { OrderRequestForm } from "@/components/sections/shop/OrderRequestForm";
 import { TireSearchWidget } from "@/components/sections/shop/TireSearchWidget";
@@ -51,7 +53,7 @@ const tireFaqs = [
   {
     question: "Can I order tires online without installation?",
     answer:
-      "Yes. You can shop for tires online and have them shipped to your preferred eligible delivery address without purchasing mobile installation.",
+      "Yes. You can shop for tires online and have them shipped to your preferred eligible delivery address.",
   },
   {
     question: "Do you offer free tire shipping?",
@@ -61,7 +63,7 @@ const tireFaqs = [
   {
     question: "Can you install my new tires at my home?",
     answer:
-      "Mobile tire installation is available in select Metro Detroit service areas. Check your installation availability before scheduling.",
+      "GA5 does not provide or schedule tire installation. Search for mobile installers on Google Maps and confirm pricing and availability directly.",
   },
   {
     question: "Can I purchase just one or two tires?",
@@ -110,7 +112,7 @@ export default async function ShopTiresPage({
             </p>
 
             <p className="mt-4 text-lg font-bold text-white">
-              Nationwide delivery. Convenient mobile installation.
+              Nationwide delivery. Arrange tire installation separately.
               More ways to save.
             </p>
 
@@ -174,7 +176,7 @@ export default async function ShopTiresPage({
             <h2 className="mt-3 text-3xl font-black text-[#0B1D35] sm:text-5xl">
               {brand
                 ? `Find ${brand.name} Tires`
-                : "Search Tires by Vehicle or Size"}
+                : "Search Tires by Vehicle, Size or Brand"}
             </h2>
 
             <p className="mx-auto mt-4 max-w-3xl text-lg leading-relaxed text-[#34465B]">
@@ -194,7 +196,7 @@ export default async function ShopTiresPage({
               />
 
               <h3 className="mt-6 text-2xl font-black text-[#0B1D35]">
-                Two Easy Ways to Shop
+                Three Easy Ways to Shop
               </h3>
 
               <div className="mt-4 space-y-4 text-base leading-relaxed text-[#34465B]">
@@ -215,6 +217,8 @@ export default async function ShopTiresPage({
                   to explore available products and prices.
                 </p>
 
+                <p><strong>Shop by Brand</strong> — choose a brand to explore its tires.</p>
+                <HomeBrandRow />
                 <p>
                   <strong className="text-[#0B1D35]">
                     Compare and Save:
@@ -276,8 +280,7 @@ export default async function ShopTiresPage({
               Convenient Shopping
             </p>
             <p className="mt-2 text-base text-[#DCE5F0]">
-              Shop online and choose the delivery or installation
-              option that works for you.
+              Choose an eligible delivery address at checkout.
             </p>
           </div>
 
@@ -358,105 +361,7 @@ export default async function ShopTiresPage({
         </div>
       </section>
 
-      {/* DELIVERY AND INSTALLATION */}
-
-      <section
-        className="w-full px-5 py-16 lg:px-10"
-        style={{ background: "#0B1D35", color: "#FFFFFF" }}
-      >
-        <div className="mx-auto max-w-7xl">
-
-          <h2 className="text-center text-4xl font-black text-white sm:text-5xl">
-            Your Tires. Your Choice.
-          </h2>
-
-          <p className="mx-auto mt-4 max-w-3xl text-center text-lg leading-relaxed text-[#DCE5F0]">
-            Choose convenient nationwide delivery or let our mobile
-            installation service come to you in select areas.
-          </p>
-
-          <div className="mt-10 grid gap-8 md:grid-cols-2">
-
-            <div className="flex flex-col overflow-hidden rounded-2xl bg-white text-[#0B1D35]">
-
-              <img
-                src="/images/Nationwide%20Tire%20Delivery%20at%20Your%20Door.png"
-                alt="Tires delivered directly to a customer's home"
-                className="aspect-[16/10] w-full object-cover"
-                loading="lazy"
-              />
-
-              <div className="flex flex-1 flex-col p-7">
-
-                <h3 className="text-3xl font-black">
-                  Nationwide Tire Delivery
-                </h3>
-
-                <p className="mt-4 text-base leading-relaxed text-[#34465B]">
-                  Purchase your tires online and have them delivered
-                  to your preferred eligible address. Shop from
-                  anywhere without visiting a traditional tire store.
-                </p>
-
-                <ul className="mb-7 mt-5 space-y-3 text-base font-semibold">
-                  <li>✓ Free shipping on eligible tire orders</li>
-                  <li>✓ Convenient online ordering</li>
-                  <li>✓ No mobile installation purchase required</li>
-                </ul>
-
-                <Link
-                  href="#tire-search"
-                  className="mt-auto block rounded-lg px-6 py-4 text-center text-lg font-extrabold text-white hover:opacity-90"
-                  style={{ background: "#CF1235" }}
-                >
-                  SHOP TIRES NOW
-                </Link>
-
-              </div>
-            </div>
-
-            <div className="flex flex-col overflow-hidden rounded-2xl bg-white text-[#0B1D35]">
-
-              <img
-                src="/images/Mobile%20Tire%20Service%20in%20Action.png"
-                alt="GA5 mobile tire installation technician"
-                className="aspect-[16/10] w-full object-cover"
-                loading="lazy"
-              />
-
-              <div className="flex flex-1 flex-col p-7">
-
-                <h3 className="text-3xl font-black">
-                  Mobile Tire Installation
-                </h3>
-
-                <p className="mt-4 text-base leading-relaxed text-[#34465B]">
-                  Skip the traditional tire shop waiting room.
-                  Schedule convenient mobile tire installation
-                  at your home or workplace in eligible areas.
-                </p>
-
-                <ul className="mb-7 mt-5 space-y-3 text-base font-semibold">
-                  <li>✓ Convenient on-site installation</li>
-                  <li>✓ Available in select Metro Detroit areas</li>
-                  <li>✓ Check availability before scheduling</li>
-                </ul>
-
-                <Link
-                  href="/availability"
-                  className="mt-auto block rounded-lg px-6 py-4 text-center text-lg font-extrabold text-white hover:opacity-90"
-                  style={{ background: "#CF1235" }}
-                >
-                  CHECK YOUR AREA
-                </Link>
-
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
+      <InstallerSearch />
       {/* DEALS AND REBATES */}
 
       <section

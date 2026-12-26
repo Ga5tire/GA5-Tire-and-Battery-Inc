@@ -29,7 +29,7 @@ const coverageOptions = [
     color: "bg-amber-500",
     detail:
       "Select areas of Canton and Detroit need an exact address review. We'll check whether your location qualifies for standard service or extended travel.",
-    link: "/request",
+    link: "/shop/batteries#battery-request",
     cta: "Confirm My Location",
   },
   {
@@ -37,16 +37,16 @@ const coverageOptions = [
     color: "bg-blue-600",
     detail:
       "We may travel beyond our standard service area for an additional fee. Availability and travel costs depend on your location and appointment.",
-    link: "/request",
+    link: "/shop/batteries#battery-request",
     cta: "Request a Travel Quote",
   },
   {
     title: "Outside Our Direct Area",
     color: "bg-slate-500",
     detail:
-      "Shop tires online nationwide. Ask us about service partners or other local installation resources as we grow our network.",
-    link: "/contact",
-    cta: "Ask About Installation",
+      "Battery coverage is limited. Tire installation is arranged independently.",
+    link: "/installers",
+    cta: "Find a Tire Installer",
   },
 ] as const;
 
@@ -64,7 +64,7 @@ const areaQuestions = [
   {
     question: "What if my ZIP code is not listed?",
     answer:
-      "You can still contact us. We can check extended travel, potential service partner availability, or other installation resources in your area.",
+      "Contact GA5 to ask about battery installation outside standard coverage. Additional travel fees may apply.",
   },
   {
     question: "Can I get service at home or work?",
@@ -80,7 +80,7 @@ const areaQuestions = [
     question:
       "Can I shop GA5 if mobile installation is unavailable?",
     answer:
-      "Yes. GA5 sells tires online with nationwide delivery. Contact us to discuss installation options or battery availability for your location.",
+      "Yes. Shop tires online and arrange tire installation independently. Contact us about battery availability.",
   },
 ];
 
@@ -121,13 +121,13 @@ export default async function AvailabilityPage({
             </p>
 
             <h1 className="mt-4 text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-              {availabilityCopy.title}
+              Check Battery Installation Coverage
             </h1>
 
             <div className="mt-5 h-1.5 w-20 rounded-full bg-accent" />
 
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/90">
-              {availabilityCopy.subtitle}
+              Enter your ZIP code to check mobile battery coverage. For tires, <Link href="/installers" className="underline">find an independent installer</Link>.
             </p>
 
             <div className="mt-8 grid max-w-lg grid-cols-2 gap-3">
@@ -180,7 +180,7 @@ export default async function AvailabilityPage({
         <div className="mx-auto mt-4 h-1.5 w-20 rounded-full bg-accent" />
 
         <p className="mx-auto mt-3 max-w-2xl text-center leading-relaxed text-slate-600">
-          Your location helps determine which installation
+          Your location helps determine which battery installation
           options we can offer.
         </p>
 
@@ -431,7 +431,7 @@ export default async function AvailabilityPage({
           </ul>
 
           <Link
-            href="/request"
+            href="/shop/batteries#battery-request"
             className="mt-6 inline-flex rounded-xl bg-accent px-5 py-3 font-bold text-white hover:bg-accent-dark"
           >
             Confirm My Service Address
@@ -454,10 +454,7 @@ export default async function AvailabilityPage({
             </h2>
 
             <p className="mt-3 max-w-2xl leading-relaxed text-white/90">
-              GA5 is an online tire retailer with nationwide
-              tire delivery. We are also building a network
-              of installation partners. Contact us to learn
-              what resources may be available near you.
+              GA5 ships eligible tire orders nationwide. Contact an independent installer directly for tire installation.
             </p>
 
           </div>
@@ -472,10 +469,10 @@ export default async function AvailabilityPage({
             </Link>
 
             <Link
-              href="/contact"
+              href="/installers"
               className="rounded-xl border border-white/60 px-6 py-3 text-center font-bold text-white hover:bg-white/10"
             >
-              Ask About Installation
+              Find a Tire Installer
             </Link>
 
           </div>
@@ -602,8 +599,7 @@ export default async function AvailabilityPage({
             </h2>
 
             <p className="mt-2 text-white/90">
-              Review service pricing or send us a request
-              to confirm your appointment.
+              Request battery installation. We will confirm coverage and timing with you.
             </p>
 
           </div>
@@ -611,17 +607,17 @@ export default async function AvailabilityPage({
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
 
             <Link
-              href="/pricing"
+              href="/contact"
               className="rounded-xl border border-white/60 px-6 py-3 text-center font-bold text-white hover:bg-white/10"
             >
-              View Service Pricing
+              Ask About Battery Pricing
             </Link>
 
             <Link
-              href="/request"
+              href="/shop/batteries#battery-request"
               className="rounded-xl bg-accent px-6 py-3 text-center font-bold text-white hover:bg-accent-dark"
             >
-              Request Service
+              Request Battery Installation
             </Link>
 
           </div>

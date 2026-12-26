@@ -1,3 +1,4 @@
+import { InstallerSearch } from "@/components/sections/InstallerSearch";
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/content/site";
@@ -24,7 +25,7 @@ const customerCommitments = [
   {
     title: "Transparent Pricing",
     description:
-      "Review product prices, installation rates and applicable service charges before scheduling your service.",
+      "Review product prices and any applicable battery installation charges before ordering.",
   },
   {
     title: "Quality & Compatibility",
@@ -34,7 +35,7 @@ const customerCommitments = [
   {
     title: "Personalized Customer Support",
     description:
-      "Get assistance with product selection, ordering, delivery questions and installation arrangements.",
+      "Get help with product selection, delivery questions and battery installation requests.",
   },
 ];
 
@@ -68,7 +69,7 @@ export default function AboutPage() {
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/90 sm:text-base">
               GA5 combines convenient online shopping,
               quality automotive products and professional
-              mobile installation in select Metro Detroit
+              mobile battery installation in select Metro Detroit
               communities.
             </p>
 
@@ -133,7 +134,7 @@ export default function AboutPage() {
                 automotive retailer based in Dearborn,
                 Michigan. We offer nationwide tire shopping,
                 automotive battery solutions and professional
-                mobile installation in select service areas.
+                mobile battery installation in select service areas.
               </p>
 
               <p>
@@ -141,7 +142,7 @@ export default function AboutPage() {
                 should be straightforward, informative and
                 convenient. Our approach combines online
                 shopping, personalized customer support
-                and access to installation services.
+                and battery installation in eligible areas.
               </p>
 
               <p>
@@ -214,154 +215,7 @@ export default function AboutPage() {
 
       </section>
 
-      {/* RETAIL AND MOBILE INSTALLATION */}
-
-      <section
-        style={{ backgroundColor: "#F5F7FA" }}
-        className="border-y border-primary/10 px-5 py-12 sm:px-8 sm:py-16"
-      >
-
-        <div className="mx-auto max-w-7xl">
-
-          <div className="mb-8 border-l-4 border-accent pl-4">
-
-            <h2 className="font-display text-2xl font-extrabold uppercase text-primary sm:text-3xl">
-              What We Do
-            </h2>
-
-            <p className="mt-2 text-sm text-muted sm:text-base">
-              Convenient automotive shopping and professional
-              installation options.
-            </p>
-
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-2">
-
-            {/* NATIONWIDE TIRE RETAIL */}
-
-            <article className="overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-sm">
-
-              <div className="relative aspect-video overflow-hidden bg-white">
-
-                <Image
-                  src="/images/faq-shopping-tires.png"
-                  alt="New passenger vehicle tires and wheels"
-                  fill
-                  sizes="(max-width: 1023px) 100vw, 50vw"
-                  className="object-cover"
-                />
-
-              </div>
-
-              <div className="h-1 bg-accent" />
-
-              <div className="p-6 sm:p-8">
-
-                <h3 className="font-display text-xl font-extrabold uppercase text-primary sm:text-2xl">
-                  Nationwide Automotive Shopping
-                </h3>
-
-                <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-                  Explore tires from leading manufacturers
-                  and find options suited to your vehicle,
-                  driving preferences and budget.
-                </p>
-
-                <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-                  Enjoy free nationwide shipping on eligible
-                  tire orders. Our team is also available to
-                  assist with automotive battery purchases
-                  and delivery options.
-                </p>
-
-                <div className="mt-6 flex flex-wrap gap-3">
-
-                  <Link
-                    href="/shop/tires"
-                    className="rounded-lg bg-accent px-5 py-3 text-sm font-extrabold text-white hover:brightness-90"
-                  >
-                    Explore Tires →
-                  </Link>
-
-                  <Link
-                    href="/shop/batteries"
-                    className="rounded-lg border border-primary/20 px-5 py-3 text-sm font-extrabold text-primary hover:bg-slate-50"
-                  >
-                    Shop Batteries
-                  </Link>
-
-                </div>
-
-              </div>
-
-            </article>
-
-            {/* MOBILE WORKSHOP */}
-
-            <article className="overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-sm">
-
-              <div className="relative aspect-video overflow-hidden bg-slate-100">
-
-                <Image
-                  src="/images/faq-about-ga5.png"
-                  alt="Inside the GA5 mobile tire workshop with mounting and balancing equipment"
-                  fill
-                  sizes="(max-width: 1023px) 100vw, 50vw"
-                  className="object-cover"
-                />
-
-              </div>
-
-              <div className="h-1 bg-accent" />
-
-              <div className="p-6 sm:p-8">
-
-                <h3 className="font-display text-xl font-extrabold uppercase text-primary sm:text-2xl">
-                  Professional Mobile Installation
-                </h3>
-
-                <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-                  Our mobile workshop is equipped to provide
-                  professional tire mounting, balancing and
-                  installation, along with eligible automotive
-                  battery services.
-                </p>
-
-                <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-                  Mobile installation is available in select
-                  Metro Detroit communities, allowing customers
-                  to schedule service at convenient and
-                  suitable locations.
-                </p>
-
-                <div className="mt-6 flex flex-wrap gap-3">
-
-                  <Link
-                    href="/availability"
-                    className="rounded-lg bg-accent px-5 py-3 text-sm font-extrabold text-white hover:brightness-90"
-                  >
-                    Check Your Area →
-                  </Link>
-
-                  <Link
-                    href="/pricing"
-                    className="rounded-lg border border-primary/20 px-5 py-3 text-sm font-extrabold text-primary hover:bg-slate-50"
-                  >
-                    Service Pricing
-                  </Link>
-
-                </div>
-
-              </div>
-
-            </article>
-
-          </div>
-
-        </div>
-
-      </section>
+      <InstallerSearch />
 
       {/* CUSTOMER EDUCATION AND COMMITMENT */}
 

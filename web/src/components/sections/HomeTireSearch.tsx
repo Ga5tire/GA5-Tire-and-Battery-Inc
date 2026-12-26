@@ -31,7 +31,7 @@ export function HomeTireSearch() {
 
               <p>✓ Shop leading tire brands</p>
               <p>✓ Free nationwide tire shipping on eligible orders</p>
-              <p>✓ Mobile installation in select areas</p>
+              <p><Link className="underline" href="/installers">Find independent tire installers →</Link></p>
               <p>✓ Current manufacturer rebates and offers</p>
 
             </div>
@@ -81,7 +81,7 @@ export function HomeTireSearch() {
             </h3>
 
             <p className="mt-2 text-sm text-white/90 lg:text-base">
-              Save more with current manufacturer rebates and special offers.
+              Check qualifying tires, purchase dates and submission deadlines.
             </p>
 
           </div>
@@ -90,7 +90,7 @@ export function HomeTireSearch() {
             href="/deals"
             className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-full bg-white px-7 py-3 text-base font-bold text-accent lg:min-h-[54px] lg:text-lg"
           >
-            View Current Offers
+            Rebates &amp; Special Offers
           </Link>
 
         </div>

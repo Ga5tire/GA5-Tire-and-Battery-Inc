@@ -27,19 +27,11 @@ const footerColumns = [
     ],
   },
   {
-    title: "Mobile Services",
+    title: "Installation",
     links: [
-      {
-        label: "Mobile Tire & Battery Installation",
-        href: "/services",
-      },
-      {
-        label: "Check Installation Availability",
-        href: "/availability",
-      },
-      { label: "Service Pricing", href: "/pricing" },
-      { label: "Roadside Assistance", href: "/services" },
-      { label: "Request Service", href: "/request" },
+      { label: "Find a Tire Installer", href: "/installers" },
+      { label: "Battery Installation", href: "/shop/batteries#battery-request" },
+      { label: "Battery Coverage", href: "/availability" },
     ],
   },
   {
@@ -93,7 +85,7 @@ export function SiteFooter() {
           <div>
 
             <p className="text-base font-extrabold uppercase text-white">
-              Convenient Mobile Installation
+              Mobile Battery Installation
             </p>
 
             <p className="mt-1 text-sm text-white">
@@ -145,7 +137,7 @@ export function SiteFooter() {
                 automotive batteries. Shop competitive prices,
                 manufacturer rebates, and free nationwide shipping
                 on eligible tire orders. Enjoy convenient mobile
-                tire and battery installation in select areas
+                battery installation in select areas
                 throughout Metro Detroit.
               </p>
 
@@ -237,7 +229,7 @@ export function SiteFooter() {
               </p>
 
               <p className="text-[#DCE5F0]">
-                Mobile installation in select Metro Detroit areas
+                Battery installation in select Metro Detroit areas
               </p>
 
               <p>

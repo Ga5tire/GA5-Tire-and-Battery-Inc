@@ -171,7 +171,7 @@ export default function ShopBatteriesPage() {
                 className={`${button} border-2 border-white`}
                 style={{ color: "#FFFFFF" }}
               >
-                Check Your Area
+                Check Battery Coverage
               </Link>
             </div>
           </div>
@@ -208,7 +208,7 @@ export default function ShopBatteriesPage() {
 
           <div>
             <h2 className="text-lg font-extrabold uppercase">
-              Mobile Installation
+              Mobile Battery Installation
             </h2>
             <p className="mt-1 text-sm">
               Available in select Metro Detroit areas
@@ -418,7 +418,7 @@ export default function ShopBatteriesPage() {
 
           <div>
             <p className="font-bold uppercase tracking-widest text-red-400">
-              Convenient Mobile Installation
+              Convenient Mobile Battery Installation
             </p>
 
             <h2 className="mt-4 text-3xl font-extrabold uppercase sm:text-5xl">
@@ -444,7 +444,7 @@ export default function ShopBatteriesPage() {
               className={`${button} mt-8`}
               style={{ background: red, color: "#FFFFFF" }}
             >
-              Check Installation Availability
+              Check Battery Coverage
             </Link>
           </div>
 

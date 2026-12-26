@@ -1,3 +1,4 @@
+import { InstallerSearch } from "@/components/sections/InstallerSearch";
 import Link from "next/link";
 import { ContactHero } from "@/components/sections/contact/ContactHero";
 import { ContactInfo } from "@/components/sections/contact/ContactInfo";
@@ -8,7 +9,7 @@ import { createPageMetadata, pageSeo } from "@/lib/seo";
 export const metadata = createPageMetadata({
   title: "Contact Us & Customer Support",
   description:
-    "Contact GA5 Tire & Battery for assistance with tire and battery purchases, existing orders, shipping and mobile installation in select Metro Detroit service areas.",
+    "Contact GA5 Tire & Battery for assistance with tire and battery purchases, existing orders, shipping and battery installation in select Metro Detroit service areas.",
   path: pageSeo.contact.path,
   keywords: [...pageSeo.contact.keywords],
 });
@@ -64,11 +65,11 @@ export default function ContactPage() {
                 button: "Visit Help Center",
               },
               {
-                title: "Service & Installation",
+                title: "Tire Installation",
                 description:
-                  "Review mobile installation packages and standard service rates.",
-                href: "/pricing",
-                button: "View Pricing",
+                  "Search for local and mobile providers through Google Maps.",
+                href: "/installers",
+                button: "Find a Tire Installer",
               },
               {
                 title: "Deals & Special Offers",
@@ -113,49 +114,7 @@ export default function ContactPage() {
 
       <ContactMessageForm />
 
-      {/* MOBILE INSTALLATION COVERAGE */}
-
-      <section
-        style={{
-          backgroundColor: "#0B1F3A",
-          color: "#FFFFFF",
-        }}
-        className="border-b-4 border-accent px-5 py-9 sm:px-8 sm:py-12"
-      >
-
-        <div className="mx-auto max-w-4xl text-center">
-
-          <h2 className="font-display text-2xl font-extrabold uppercase text-white sm:text-3xl">
-            Local Mobile Installation
-          </h2>
-
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-white/90 sm:text-base">
-            While GA5 offers nationwide tire shopping,
-            professional mobile tire and battery installation
-            is available in select Metro Detroit communities.
-          </p>
-
-          <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-
-            <Link
-              href="/availability"
-              className="rounded-lg bg-accent px-7 py-3 text-sm font-extrabold text-white transition hover:brightness-90"
-            >
-              Check Your Area
-            </Link>
-
-            <Link
-              href="/request"
-              className="rounded-lg border-2 border-white px-7 py-3 text-sm font-extrabold text-white transition hover:bg-white hover:text-primary"
-            >
-              Request Service
-            </Link>
-
-          </div>
-
-        </div>
-
-      </section>
+      <InstallerSearch />
 
       {/* BOTTOM CUSTOMER SUPPORT BANNER */}
 

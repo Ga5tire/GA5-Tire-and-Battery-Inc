@@ -111,7 +111,7 @@ export default function PartnersPage() {
 
             <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
               As GA5 continues to develop its automotive
-              retail and installation operations, we welcome
+              retail business and future referral network, we welcome
               interest from individuals and independent
               automotive businesses.
             </p>
@@ -140,7 +140,7 @@ export default function PartnersPage() {
                 <p className="text-sm leading-relaxed text-muted sm:text-base">
                   Interested in joining GA5 directly?
                   Explore potential opportunities within
-                  our mobile tire and battery installation
+                  our automotive retail and battery installation
                   operations.
                 </p>
 

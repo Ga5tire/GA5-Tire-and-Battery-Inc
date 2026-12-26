@@ -58,8 +58,8 @@ export function MobileNav() {
           <Button href="/shop/tires" className="mt-3 w-full">
             {site.ctas.shopTires}
           </Button>
-          <Button href="/request" variant="secondary" className="mt-2 w-full">
-            {site.ctas.roadsideHelp}
+          <Button href="/installers" variant="secondary" className="mt-2 w-full">
+            Find a Tire Installer
           </Button>
         </div>
       </div>

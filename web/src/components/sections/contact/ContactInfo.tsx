@@ -13,7 +13,7 @@ export function ContactInfo() {
 
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
           Have a question about a product, an existing
-          order, delivery or mobile installation?
+          order, delivery or battery installation?
           Our customer support team is here to help.
         </p>
 
@@ -141,7 +141,7 @@ export function ContactInfo() {
 
             <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
               Based in Metro Detroit, Michigan, GA5 operates
-              as an online automotive retailer with mobile
+              as an online automotive retailer with mobile battery
               installation available in select service areas.
             </p>
 
