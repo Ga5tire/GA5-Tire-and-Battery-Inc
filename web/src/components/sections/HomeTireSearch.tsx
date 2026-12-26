@@ -15,6 +15,7 @@ export function HomeTireSearch() {
       </div>
       <div className={s.widget}><TireSearchWidget /></div>
       <div className={s.deals}>
+        <Image className={s.offerPhoto} src="/images/financing-online.webp" alt="" width={480} height={240} />
         <div><h2>Rebates &amp; special offers</h2><p>Check eligible tires, purchase dates and claim deadlines before ordering.</p></div>
         <Link href="/deals">View offers →</Link>
       </div>

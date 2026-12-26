@@ -32,7 +32,7 @@
 .product{background:radial-gradient(ellipse,#adddfb,#326097 65%,#0b1f3a);position:relative;min-height:220px}
 .product img{object-fit:contain;padding:8%}
 @keyframes pass{to{left:-25%}}
-@keyframes charge{50%{filter:drop-shadow(0 0 11px #73fa39)}}
+@keyframes charge{50%{filter:drop-shadow(0 0 11px #219bff)}}
 @keyframes roll{from{transform:translateX(55%) rotate(75deg)}to{transform:none}}
 @keyframes arrive{from{transform:translateY(12%)}to{transform:none}}
 @supports (animation-timeline:view()){
@@ -57,7 +57,24 @@
 .guide img{display:block;grid-column:2;grid-row:1;justify-self:end;width:62px;margin-right:12px}.guide h2{grid-row:1;align-self:center;padding-right:85px}
 .guide p{font-size:16px}
 .guide a{grid-column:1/-1;font-size:17px}
-.deals{display:grid;padding:18px}
+.deals{display:grid;padding:18px}.deals .offerPhoto{width:100%;height:140px}
+}
+ .actions a,.actions a:first-child{
+  color:white;min-width:0;gap:6px;align-content:center;padding:12px 4px;
+  border:1px solid #ffffff80;box-shadow:0 6px 16px #00102d42;
+  background:radial-gradient(ellipse at top,#2d88f4,#0646a9 63%,#082c70);
+}
+.actions a:first-child{background:radial-gradient(ellipse at top,#ff6164,#cc0b2a 65%,#960822)}
+.actions img{height:clamp(56px,6vw,98px);width:auto;object-fit:contain;filter:drop-shadow(0 4px 4px #05162e70)}
+.actions a:focus-visible{outline:3px solid white;outline-offset:3px}
+.spark{position:absolute;top:-17%;width:100%;left:0;fill:none;stroke:#e4fbff;stroke-width:2;filter:drop-shadow(0 0 3px #008aff) drop-shadow(0 0 6px #005dff);animation:current 3s ease-in-out infinite}
+@keyframes current{0%,100%{opacity:.12;stroke-dasharray:5 17}50%{opacity:1;stroke-dasharray:140 1}}
+.offerPhoto{width:29%;height:165px;object-fit:cover;object-position:right;border-radius:12px}
+@media(max-width:900px){
+ .copy{position:relative;background:linear-gradient(165deg,#09234b,#143f72);padding-top:10px;gap:10px}
+ .actions a{font-size:clamp(16px,4.65vw,22px)}
+ .actions img{height:64px}
+ .guide{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){
 .hero *,.finder *,.product img{animation:none!important;transform:none!important;transition:none!important}

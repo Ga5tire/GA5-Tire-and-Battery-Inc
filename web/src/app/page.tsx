@@ -20,7 +20,7 @@ export default function HomePage() {
       {/* EXISTING HOMEPAGE HERO */}
 
       <HeroSection />
-      <div id="brands" className="mx-auto max-w-7xl scroll-mt-36 py-6">
+      <div id="brands" className="scroll-mt-36 bg-gradient-to-r from-sky-100 via-blue-50 to-sky-100 py-6">
         <HomeBrandRow />
       </div>
       <HomeTireSearch />
@@ -28,7 +28,7 @@ export default function HomePage() {
 
       {/* BATTERY COUPON REDEMPTION BANNER */}
 
-      <section className="bg-white px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
+      <section className="bg-sky-100 px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
 
         <div
           style={{
@@ -111,7 +111,7 @@ export default function HomePage() {
 
       {/* EMPLOYMENT AND INSTALLER OPPORTUNITIES */}
 
-      <section className="bg-white px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+      <section className="bg-blue-50 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
 
         <div
           style={{
