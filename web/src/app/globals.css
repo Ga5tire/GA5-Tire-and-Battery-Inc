@@ -98,3 +98,9 @@ html:has(#mobile-menu[open]) { overflow: hidden; }
   body:has(main :is(input[type=text],input[type=tel],input[type=email],textarea):focus) .ga5-dock { display:none; }
   footer a { display: inline-flex; align-items:center; min-height:44px; }
 }
+
+/* GA5 mobile installation is paused. Keep any already-selected charge visible for removal. */
+#tire-flow-responsive-container .lineItem:has(.service-option[data-identifier="ServiceOption-5525"] input:not(:checked)),
+#tire-flow-responsive-container .service-options:has(.service-option[data-identifier="ServiceOption-5525"] input:not(:checked)):not(:has(.service-option:not([data-identifier="ServiceOption-5525"]))) {
+  display: none;
+}

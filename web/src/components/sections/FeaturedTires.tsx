@@ -58,7 +58,7 @@ export function FeaturedTires() {
           {tires.map(([sku,brand,model,size,rating,cents,image]) => (
             <li key={sku} className="snap-start rounded-lg bg-white text-primary">
               <a href="#tire-search" className="flex h-full flex-col rounded-lg p-2.5 focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-accent sm:p-4">
-                <Image src={"https://tireweb.tirelibrary.com/images/Products/" + image + ".jpg"} alt="" unoptimized width={210} height={210}
+                <Image src={"/images/tire-" + image + ".jpg"} alt="" loading={sku === "ER800190" || sku === "1951346550" ? "eager" : "lazy"} unoptimized width={210} height={210}
                   className="h-24 w-full object-contain sm:h-36" onError={event => { event.currentTarget.style.visibility = "hidden"; }} />
                 <span className="mt-2 text-xs font-extrabold uppercase tracking-wider text-accent">{brand}</span>
                 <h3 className="mb-2 text-lg font-extrabold leading-tight sm:text-xl">{model}</h3>

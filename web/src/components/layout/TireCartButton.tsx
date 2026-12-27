@@ -33,9 +33,9 @@ export function TireCartButton({
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    const update = () => setCount(readTireCartCount());
+    const update = () => { if (!document.hidden) setCount(readTireCartCount()); };
     update();
-    const id = window.setInterval(update, 1500);
+    const id = window.setInterval(update, 750);
     return () => window.clearInterval(id);
   }, []);
 

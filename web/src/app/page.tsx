@@ -20,7 +20,6 @@ export default function HomePage() {
       {/* EXISTING HOMEPAGE HERO */}
 
       <link rel="preconnect" href="https://tireflow.ezytire.com" />
-      <link rel="preconnect" href="https://tireweb.tirelibrary.com" />
       <HeroSection />
       <FeaturedTires />
       <HomeTireSearch />

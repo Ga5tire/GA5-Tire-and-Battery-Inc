@@ -17,11 +17,17 @@ function tireFlow(): TireFlowCart | null {
 
 export function readTireCartCount(): number {
   if (typeof document === "undefined") return 0;
+  // Before billing TireWeb can show a full cart without a cartModel cookie.
+  const widget = document.getElementById(tireWidgetContainerId);
+  const quantities = widget?.querySelectorAll<HTMLSelectElement>('.cart__item-details select[id^="quantity-"]');
+  if (quantities?.length) {
+    return Array.from(quantities).reduce((sum, field) => sum + (Number(field.value) || 0), 0);
+  }
   const match = document.cookie.match(/(?:^|; )cartModel=([^;]*)/);
   if (!match) return 0;
   try {
-    const data = JSON.parse(decodeURIComponent(match[1])) as { tireIds?: unknown[] };
-    return Array.isArray(data.tireIds) ? data.tireIds.length : 0;
+    const data = JSON.parse(decodeURIComponent(match[1])) as { tireIds?: { quantity?: number }[] };
+    return Array.isArray(data.tireIds) ? data.tireIds.reduce((sum, item) => sum + (Number(item.quantity) || 1), 0) : 0;
   } catch {
     return 0;
   }
@@ -34,6 +40,9 @@ export function openTireCart(): boolean {
   if (!flow || !container || container.childElementCount === 0) return false;
 
   container.scrollIntoView({ behavior: "auto", block: "start" });
+
+  // Avoid replacing a visible cart with a new, empty cart.
+  if (container.querySelector('#TireFlow__CTA_ToBilling, .cart__item-details select[id^="quantity-"]')) return true;
 
   const saved = flow.getCookie?.("cartModel");
   if (saved && flow.restoreCart) {
