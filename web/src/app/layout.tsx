@@ -1,3 +1,4 @@
+import { AffirmBanner } from "@/components/sections/AffirmBanner";
 import type { Metadata } from "next";
 import { Barlow_Condensed, Source_Sans_3 } from "next/font/google";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
@@ -46,6 +47,7 @@ export default function RootLayout({
         <div className="ga5-frame relative z-10 flex min-h-full flex-1 flex-col">
           <SiteHeader />
           <main className="flex-1 min-w-0">{children}</main>
+          <AffirmBanner />
           <SiteFooter />
           <MobileActionBar />
         </div>

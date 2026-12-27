@@ -1,3 +1,4 @@
+import { AffirmBanner } from "@/components/sections/AffirmBanner";
 import { FeaturedTires } from "@/components/sections/FeaturedTires";
 import Image from "next/image";
 import Link from "next/link";
@@ -26,15 +27,7 @@ export default function HomePage() {
       <div id="brands" className="mx-auto max-w-7xl scroll-mt-36 py-6">
         <HomeBrandRow />
       </div>
-      <section className="bg-primary px-5 py-5 text-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-extrabold uppercase">Pay over time with Affirm</h2>
-            <p className="mt-1 text-sm">Look for Affirm at checkout on eligible purchases. Subject to approval. Terms apply.</p>
-          </div>
-          <Link href="/shop/tires#tire-search" className="rounded-md bg-white px-6 py-3 font-bold text-primary">Shop Tires →</Link>
-        </div>
-      </section>
+      <AffirmBanner home />
       {/* BATTERY COUPON REDEMPTION BANNER */}
 
       <section className="bg-white px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
