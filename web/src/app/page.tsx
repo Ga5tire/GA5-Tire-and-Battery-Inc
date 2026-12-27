@@ -1,3 +1,4 @@
+import { FeaturedTires } from "@/components/sections/FeaturedTires";
 import Image from "next/image";
 import Link from "next/link";
 import { HeroSection } from "@/components/sections/HeroSection";
@@ -18,22 +19,23 @@ export default function HomePage() {
     <>
       {/* EXISTING HOMEPAGE HERO */}
 
+      <link rel="preconnect" href="https://tireflow.ezytire.com" />
+      <link rel="preconnect" href="https://tireweb.tirelibrary.com" />
       <HeroSection />
-      <section className="bg-accent px-5 py-5 text-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-extrabold uppercase sm:text-3xl">Find tires within your budget</h2>
-            <p>Enter your vehicle or tire size to compare current prices.</p>
-          </div>
-          <a href="#tire-search" className="rounded-md bg-white px-6 py-3 font-bold text-primary">Compare tire prices →</a>
-        </div>
-      </section>
+      <FeaturedTires />
+      <HomeTireSearch />
       <div id="brands" className="mx-auto max-w-7xl scroll-mt-36 py-6">
         <HomeBrandRow />
       </div>
-      <HomeTireSearch />
-      <InstallerSearch />
-
+      <section className="bg-primary px-5 py-5 text-white">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-extrabold uppercase">Pay over time with Affirm</h2>
+            <p className="mt-1 text-sm">Look for Affirm at checkout on eligible purchases. Subject to approval. Terms apply.</p>
+          </div>
+          <Link href="/shop/tires#tire-search" className="rounded-md bg-white px-6 py-3 font-bold text-primary">Shop Tires →</Link>
+        </div>
+      </section>
       {/* BATTERY COUPON REDEMPTION BANNER */}
 
       <section className="bg-white px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
@@ -117,6 +119,50 @@ export default function HomePage() {
       </section>
 
 
+      <InstallerSearch />
+      {/* TIRE DEALS AND REBATES */}
+
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-10">
+
+        <div className="my-5 flex flex-col gap-4 rounded-xl bg-accent px-5 py-6 text-white sm:flex-row sm:items-center sm:justify-between lg:mt-10 lg:px-8">
+
+          <div>
+
+            <h3 className="text-xl font-bold lg:text-2xl">
+              Tire Deals &amp; Rebates
+            </h3>
+
+            <p className="mt-2 text-sm text-white/90 lg:text-base">
+              Check qualifying tires, purchase dates and submission deadlines.
+            </p>
+
+          </div>
+
+          <Link
+            href="/deals"
+            className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-full bg-white px-7 py-3 text-base font-bold text-accent lg:min-h-[54px] lg:text-lg"
+          >
+            Rebates &amp; Special Offers
+          </Link>
+
+        </div>
+
+      </div>
+
+      <section className="mx-auto max-w-6xl px-5 py-6 text-primary">
+        <h2 className="mb-3 text-3xl font-extrabold uppercase">Shopping questions</h2>
+        {[
+          ["Where can I find my tire size?", "Check the sticker inside the driver’s door. In tire search, choose By Size and enter the width, aspect ratio and rim diameter."],
+          ["Can I have tires shipped to my home?", "Yes. Eligible tires ship free nationwide. Confirm delivery availability for your address at checkout."],
+          ["Who installs my tires?", "You choose an independent installer and pay them directly. Call ahead to confirm they accept tires purchased online."],
+        ].map(([question, answer]) => (
+          <details key={question} className="border-b border-primary/15">
+            <summary className="cursor-pointer py-4 font-bold">{question}</summary>
+            <p className="pb-4">{answer}</p>
+          </details>
+        ))}
+        <Link href="/faq" className="inline-block py-4 font-bold text-accent">View all FAQs →</Link>
+      </section>
       {/* EMPLOYMENT AND INSTALLER OPPORTUNITIES */}
 
       <section className="bg-white px-4 py-8 sm:px-6 sm:py-12 lg:px-8">

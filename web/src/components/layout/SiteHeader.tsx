@@ -187,12 +187,13 @@ function FreeShippingLink({
 
 export function SiteHeader() {
   return (
+    <>
     <header className="sticky top-0 z-50 border-b border-primary/10 bg-white shadow-sm">
 
       {/* MAIN HEADER */}
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2 py-2 lg:flex lg:gap-4">
+        <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2 py-1 lg:py-2 lg:flex lg:gap-4">
 
           {/* MOBILE MENU */}
 
@@ -205,14 +206,14 @@ export function SiteHeader() {
           <Link
             href="/"
             aria-label="GA5 Tire and Battery Home"
-            className="block aspect-[1774/790] w-[136px] justify-self-center overflow-hidden sm:w-[152px] lg:w-[192px] lg:shrink-0"
+            className="block aspect-[1774/790] w-[118px] justify-self-center overflow-hidden sm:w-[132px] lg:w-[192px] lg:shrink-0"
           >
             <Image
               src="/images/ga5-flame.webp"
               alt="GA5 Tire & Battery Inc."
               width={1774}
               height={887}
-              sizes="(min-width: 1024px) 192px, (min-width: 640px) 152px, 136px"
+              sizes="(min-width: 1024px) 192px, (min-width: 640px) 132px, 118px"
               className="block h-auto w-full"
               priority
             />
@@ -289,7 +290,7 @@ export function SiteHeader() {
               <SearchIcon />
             </Link>
 
-            <TireCartButton iconOnly />
+            <div className="hidden lg:block"><TireCartButton iconOnly /></div>
 
           </div>
         </div>
@@ -309,9 +310,10 @@ export function SiteHeader() {
 
       </div>
 
+    </header>
       {/* MOBILE PROMOTIONAL INFORMATION */}
 
-      <div className="grid grid-cols-3 gap-2 border-t border-primary/10 px-3 py-2 lg:hidden">
+      <div className="grid grid-cols-3 gap-2 bg-white px-2 py-1 [&>a]:min-h-11 lg:hidden">
 
         <FreeShippingLink compact />
 
@@ -331,6 +333,6 @@ export function SiteHeader() {
 
       </div>
 
-    </header>
+    </>
   );
 }

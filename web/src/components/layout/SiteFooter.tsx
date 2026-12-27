@@ -120,11 +120,11 @@ export function SiteFooter() {
         }}
       >
 
-        <div className="mx-auto max-w-7xl px-5 py-12 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-5 py-6 lg:py-12 sm:px-6 lg:px-8">
 
           {/* COMPANY INFORMATION AND NEWSLETTER */}
 
-          <div className="grid gap-10 lg:grid-cols-2">
+          <div className="grid gap-5 lg:gap-10 lg:grid-cols-2">
 
             <div>
 
@@ -170,19 +170,13 @@ export function SiteFooter() {
           {/* FOOTER NAVIGATION */}
 
           <div
-            className="mt-10 grid gap-8 border-t pt-10 sm:grid-cols-2 lg:grid-cols-4"
+            className="mt-6 grid border-t lg:mt-10 lg:gap-8 lg:pt-10 lg:grid-cols-4"
             style={{ borderColor: "#40536D" }}
           >
 
-            {footerColumns.map((column) => (
-
-              <div key={column.title}>
-
-                <p className="text-base font-extrabold uppercase tracking-wide text-white">
-                  {column.title}
-                </p>
-
-                <ul className="mt-5 space-y-3 text-sm">
+            {footerColumns.map((column) => {
+            const links = (
+<ul className="lg:mt-5 lg:space-y-3 text-sm">
 
                   {column.links.map((item) => (
 
@@ -204,10 +198,25 @@ export function SiteFooter() {
                   ))}
 
                 </ul>
+            );
+            return (
 
+              <div key={column.title}>
+                <details className="border-b border-white/20 lg:hidden">
+                  <summary className="cursor-pointer py-4 font-bold text-white">{column.title}</summary>
+                  {links}
+                </details>
+                <div className="hidden lg:block">
+
+                <p className="text-base font-extrabold uppercase tracking-wide text-white">
+                  {column.title}
+                </p>
+
+                {links}
+                </div>
               </div>
-
-            ))}
+            );
+          })}
 
           </div>
 

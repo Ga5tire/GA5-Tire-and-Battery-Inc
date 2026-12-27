@@ -21,6 +21,8 @@ const display = Barlow_Condensed({
   display: "swap",
 });
 
+export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" } as const;
+
 export const metadata: Metadata = {
   ...createPageMetadata({
     description: site.description,
@@ -41,9 +43,9 @@ export default function RootLayout({
     <html lang="en" className={`${body.variable} ${display.variable} h-full`}>
       <body className="relative flex min-h-full flex-col antialiased">
         <StructuredData />
-        <div className="relative z-10 flex min-h-full flex-1 flex-col">
+        <div className="ga5-frame relative z-10 flex min-h-full flex-1 flex-col">
           <SiteHeader />
-          <main className="flex-1 pb-[4.5rem] lg:pb-0">{children}</main>
+          <main className="flex-1 min-w-0">{children}</main>
           <SiteFooter />
           <MobileActionBar />
         </div>

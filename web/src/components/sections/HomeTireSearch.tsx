@@ -4,7 +4,7 @@ import { TireSearchWidget } from "@/components/sections/shop/TireSearchWidget";
 
 export function HomeTireSearch() {
   return (
-    <section className="w-full bg-[#10243d] py-10 text-white lg:py-16">
+    <section className="w-full bg-[#10243d] pb-1 pt-3 text-white lg:py-10">
 
       {/* TIRE SHOPPING INTRODUCTION */}
 
@@ -22,12 +22,12 @@ export function HomeTireSearch() {
               Find the Right Tires for Your Vehicle
             </h2>
 
-            <p className="mt-4 text-base leading-relaxed text-white/90 lg:text-lg">
+            <p className="hidden sm:block mt-4 text-base leading-relaxed text-white/90 lg:text-lg">
               Search by vehicle or tire size. Compare leading brands,
               current prices, available inventory and manufacturer rebates.
             </p>
 
-            <div className="mt-6 space-y-3 text-sm font-semibold sm:text-base">
+            <div className="hidden lg:block mt-6 space-y-3 text-sm font-semibold sm:text-base">
 
               <p>✓ Shop leading tire brands</p>
               <p>✓ Free nationwide tire shipping on eligible orders</p>
@@ -40,7 +40,7 @@ export function HomeTireSearch() {
 
           {/* EXISTING TIRE PHOTOGRAPH */}
 
-          <div className="relative aspect-video overflow-hidden rounded-xl">
+          <div className="hidden lg:block relative aspect-video overflow-hidden rounded-xl">
 
             <Image
               src="/images/ga5-tires.jpg"
@@ -58,40 +58,11 @@ export function HomeTireSearch() {
 
       {/* MAXIMUM-WIDTH TIREWEB SHOPPING AREA */}
 
-      <div className="mt-8 w-full min-w-0 max-w-none lg:mt-12">
+      <div className="mt-4 w-full min-w-0 max-w-none lg:mt-12">
 
         <div className="w-full min-w-0 max-w-none bg-white text-[#10243d]">
 
           <TireSearchWidget />
-
-        </div>
-
-      </div>
-
-      {/* TIRE DEALS AND REBATES */}
-
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-10">
-
-        <div className="mt-8 flex flex-col gap-4 rounded-xl bg-accent px-5 py-6 text-white sm:flex-row sm:items-center sm:justify-between lg:mt-10 lg:px-8">
-
-          <div>
-
-            <h3 className="text-xl font-bold lg:text-2xl">
-              Tire Deals &amp; Rebates
-            </h3>
-
-            <p className="mt-2 text-sm text-white/90 lg:text-base">
-              Check qualifying tires, purchase dates and submission deadlines.
-            </p>
-
-          </div>
-
-          <Link
-            href="/deals"
-            className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-full bg-white px-7 py-3 text-base font-bold text-accent lg:min-h-[54px] lg:text-lg"
-          >
-            Rebates &amp; Special Offers
-          </Link>
 
         </div>
 

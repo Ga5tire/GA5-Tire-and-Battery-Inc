@@ -33,7 +33,7 @@ export function openTireCart(): boolean {
   const container = document.getElementById(tireWidgetContainerId);
   if (!flow || !container || container.childElementCount === 0) return false;
 
-  container.scrollIntoView({ behavior: "smooth", block: "start" });
+  container.scrollIntoView({ behavior: "auto", block: "start" });
 
   const saved = flow.getCookie?.("cartModel");
   if (saved && flow.restoreCart) {

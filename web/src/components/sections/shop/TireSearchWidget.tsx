@@ -161,7 +161,7 @@ export function TireSearchWidget({ brandId, brandName }: TireSearchWidgetProps) 
       {/* FULL-WIDTH TIREWEB CONTAINER */}
 
       <div
-        id="tire-search"
+        id="tire-search" tabIndex={-1}
         className="mx-auto w-full min-w-0 max-w-none scroll-mt-24"
       >
         {showLoading && (
@@ -170,7 +170,7 @@ export function TireSearchWidget({ brandId, brandName }: TireSearchWidgetProps) 
             className="flex items-center justify-center gap-3 py-8 text-sm text-muted"
           >
             <span
-              className="h-5 w-5 animate-spin rounded-full border-2 border-current border-t-transparent"
+              className="hidden"
               aria-hidden="true"
             />
             Loading tire search...
@@ -189,7 +189,7 @@ export function TireSearchWidget({ brandId, brandName }: TireSearchWidgetProps) 
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="mt-4 rounded-md bg-primary px-5 py-2 text-sm font-semibold text-white"
+              className="mt-4 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-white"
             >
               Retry Tire Search
             </button>
