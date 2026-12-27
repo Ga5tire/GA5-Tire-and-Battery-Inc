@@ -135,7 +135,7 @@ export default async function ShopTiresPage({
           </div>
 
           <img
-            src="/images/Performance%20Tire%20Showcase.png"
+            src="/images/ga5-tires.jpg"
             alt="Premium automotive tires"
             className="w-full rounded-2xl object-cover shadow-xl"
             fetchPriority="high"

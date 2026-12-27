@@ -1,24 +1,102 @@
 import Image from "next/image";
 import Link from "next/link";
 import { TireSearchWidget } from "@/components/sections/shop/TireSearchWidget";
-import s from "./Drive.module.css";
 
 export function HomeTireSearch() {
   return (
-    <section className={s.finder}>
-      <div className={s.guide}>
-        <Image src="/images/ga5-wheel.webp" width={300} height={300} alt="" />
-        <h2>Which tires fit?</h2>
-        <p><strong>By vehicle</strong><br />Choose your year, make, model and trim. Check the size against the sticker inside the driver’s door.</p>
-        <p><strong>By size</strong><br />Look for a code like <b>225/65R17</b> on your tire. Enter the width, aspect ratio and rim diameter in that order.</p>
-        <Link href="#brands">Browse tire brands →</Link>
+    <section className="w-full bg-[#10243d] py-10 text-white lg:py-16">
+
+      {/* TIRE SHOPPING INTRODUCTION */}
+
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-10">
+
+        <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-12">
+
+          <div>
+
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-red-400">
+              Shop Tires Online
+            </p>
+
+            <h2 className="mt-3 font-display text-3xl font-extrabold uppercase leading-tight text-white sm:text-4xl lg:text-5xl">
+              Find the Right Tires for Your Vehicle
+            </h2>
+
+            <p className="mt-4 text-base leading-relaxed text-white/90 lg:text-lg">
+              Search by vehicle or tire size. Compare leading brands,
+              current prices, available inventory and manufacturer rebates.
+            </p>
+
+            <div className="mt-6 space-y-3 text-sm font-semibold sm:text-base">
+
+              <p>✓ Shop leading tire brands</p>
+              <p>✓ Free nationwide tire shipping on eligible orders</p>
+              <p><Link className="underline" href="/installers">Find independent tire installers →</Link></p>
+              <p>✓ Current manufacturer rebates and offers</p>
+
+            </div>
+
+          </div>
+
+          {/* EXISTING TIRE PHOTOGRAPH */}
+
+          <div className="relative aspect-video overflow-hidden rounded-xl">
+
+            <Image
+              src="/images/ga5-tires.jpg"
+              alt="Selection of automotive tires"
+              fill
+              sizes="(max-width: 1023px) 100vw, 50vw"
+              className="object-cover object-center"
+            />
+
+          </div>
+
+        </div>
+
       </div>
-      <div className={s.widget}><TireSearchWidget /></div>
-      <div className={s.deals}>
-        <Image className={s.offerPhoto} src="/images/financing-online.webp" alt="" width={480} height={240} />
-        <div><h2>Rebates &amp; special offers</h2><p>Check eligible tires, purchase dates and claim deadlines before ordering.</p></div>
-        <Link href="/deals">View offers →</Link>
+
+      {/* MAXIMUM-WIDTH TIREWEB SHOPPING AREA */}
+
+      <div className="mt-8 w-full min-w-0 max-w-none lg:mt-12">
+
+        <div className="w-full min-w-0 max-w-none bg-white text-[#10243d]">
+
+          <TireSearchWidget />
+
+        </div>
+
       </div>
+
+      {/* TIRE DEALS AND REBATES */}
+
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-10">
+
+        <div className="mt-8 flex flex-col gap-4 rounded-xl bg-accent px-5 py-6 text-white sm:flex-row sm:items-center sm:justify-between lg:mt-10 lg:px-8">
+
+          <div>
+
+            <h3 className="text-xl font-bold lg:text-2xl">
+              Tire Deals &amp; Rebates
+            </h3>
+
+            <p className="mt-2 text-sm text-white/90 lg:text-base">
+              Check qualifying tires, purchase dates and submission deadlines.
+            </p>
+
+          </div>
+
+          <Link
+            href="/deals"
+            className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-full bg-white px-7 py-3 text-base font-bold text-accent lg:min-h-[54px] lg:text-lg"
+          >
+            Rebates &amp; Special Offers
+          </Link>
+
+        </div>
+
+      </div>
+
     </section>
   );
 }

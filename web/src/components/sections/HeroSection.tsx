@@ -1,64 +1,29 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import s from "./Drive.module.css";
 
 export function HeroSection() {
-  const [paused, setPaused] = useState(false);
-  const scene = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = scene.current;
-    if (!el || paused) return;
-    let frame = 0;
-    function draw() {
-      frame = 0;
-      if (!el) return;
-      const { top, height } = el.getBoundingClientRect();
-      const progress = Math.max(0, Math.min(1, -top / height));
-      el.style.setProperty("--turn", progress * 210 + "deg");
-      el.style.setProperty("--lift", progress * 32 + "px");
-    }
-    function schedule() {
-      if (!frame) frame = requestAnimationFrame(draw);
-    }
-    draw();
-    window.addEventListener("scroll", schedule, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", schedule);
-      cancelAnimationFrame(frame);
-    };
-  }, [paused]);
-
   return (
-    <section ref={scene} className={s.hero} data-paused={paused}>
-      <div className={s.scene}>
-        <Image src="/images/ga5-road.webp" alt="" fill priority sizes="100vw" className={s.road} />
-        <div className={s.car}><Image src="/images/ga5-car.webp" alt="" fill sizes="18vw" /></div>
-        <div className={s.wheel}><Image src="/images/ga5-wheel.webp" alt="" fill priority sizes="(max-width: 760px) 43vw, 24vw" /></div>
-        <div className={s.battery}><Image src="/images/ga5-battery.webp" alt="" fill sizes="(max-width:760px) 27vw, 15vw" />
-          <svg className={s.spark} viewBox="0 0 160 44" aria-hidden="true">
-            <path d="M24 35L44 19 51 24 76 6 70 21 88 17 99 26 116 15 135 35 M88 17L103 5 110 9"/>
-          </svg>
-        </div>
-        <button type="button" className={s.pause} onClick={() => setPaused(!paused)}>
-          {paused ? "Play motion" : "Pause motion"}
-        </button>
-      </div>
-      <div className={s.copy}>
-        <h1>Skip the shop.<br /><em>Order online.</em></h1>
-        <p>Compare tires from home. Get free nationwide shipping on eligible tires or request local battery installation.</p>
-        <div className={s.actions}>
-          <Link href="/shop/tires">
-            <Image src="/images/ga5-wheel.webp" width={96} height={96} alt="" />
-            <span>Shop Tires</span>
-          </Link>
-          <Link href="/shop/batteries">
-            <Image src="/images/ga5-battery.webp" width={132} height={88} alt="" />
-            <span>Shop Batteries</span>
-          </Link>
+    <section className="relative isolate bg-[#031631] text-white">
+      <Image
+        src="/images/ga5-detroit.jpg"
+        alt="Detroit skyline with a tire and Interstate battery beside the freeway"
+        width={1179}
+        height={381}
+        priority
+        unoptimized
+        className="w-full md:absolute md:inset-0 md:-z-10 md:h-full md:object-cover md:object-right"
+      />
+      <div className="px-5 py-6 md:flex md:min-h-[32vw] md:items-center md:bg-gradient-to-r md:from-[#031631] md:via-[#031631]/65 md:to-transparent md:to-75% md:px-[6%] md:py-10">
+        <div className="md:w-[52%]">
+          <p className="text-xs font-bold uppercase tracking-[0.16em]">GA5 Tire &amp; Battery Inc.</p>
+          <h1 className="mt-3 text-4xl font-extrabold uppercase leading-none lg:text-6xl xl:text-7xl">
+            Shop Tires &amp;<br /> Batteries Online
+          </h1>
+          <p className="mt-4 max-w-md text-base lg:text-lg">Free nationwide shipping on eligible tires. Battery service in select Metro Detroit areas.</p>
+          <div className="mt-6 flex gap-2 text-center text-sm font-bold sm:text-base">
+            <Link href="/shop/tires" className="flex min-h-12 flex-1 items-center justify-center rounded-md bg-accent px-2 sm:max-w-48">Shop Tires</Link>
+            <Link href="/shop/batteries" className="flex min-h-12 flex-1 items-center justify-center rounded-md border-2 border-white bg-primary px-2 sm:max-w-48">Shop Batteries</Link>
+          </div>
         </div>
       </div>
     </section>

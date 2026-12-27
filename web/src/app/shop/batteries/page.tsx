@@ -178,8 +178,8 @@ export default function ShopBatteriesPage() {
 
           <div className="relative min-h-[300px] overflow-hidden rounded-2xl sm:min-h-[420px]">
             <Image
-              src="/images/Golden Sunset Mountain Drive.png"
-              alt="Sports car driving along a mountain highway at sunset"
+              src="/images/ga5-interstate.jpg"
+              alt="Interstate automotive battery"
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"

@@ -64,28 +64,16 @@ h3,
     sans-serif;
 }
 
-/* BUTTON AND LINK TRANSITIONS */
-
-a,
-button {
-  transition:
-    color 0.2s ease,
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    opacity 0.2s ease;
+/* Static storefront across all GA5 routes */
+*, *::before, *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
 }
 
-/* ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  a,
-  button {
-    transition: none;
-  }
+body header, main {
+  border-bottom: 5px solid var(--accent);
+}
+main > section + section {
+  border-top: 4px solid var(--accent);
 }

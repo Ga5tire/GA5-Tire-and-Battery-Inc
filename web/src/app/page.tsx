@@ -1,4 +1,3 @@
-import drive from "@/components/sections/Drive.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import { HeroSection } from "@/components/sections/HeroSection";
@@ -20,7 +19,16 @@ export default function HomePage() {
       {/* EXISTING HOMEPAGE HERO */}
 
       <HeroSection />
-      <div id="brands" className="scroll-mt-36 bg-gradient-to-r from-sky-100 via-blue-50 to-sky-100 py-6">
+      <section className="bg-accent px-5 py-5 text-white">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-extrabold uppercase sm:text-3xl">Find tires within your budget</h2>
+            <p>Enter your vehicle or tire size to compare current prices.</p>
+          </div>
+          <a href="#tire-search" className="rounded-md bg-white px-6 py-3 font-bold text-primary">Compare tire prices →</a>
+        </div>
+      </section>
+      <div id="brands" className="mx-auto max-w-7xl scroll-mt-36 py-6">
         <HomeBrandRow />
       </div>
       <HomeTireSearch />
@@ -28,7 +36,7 @@ export default function HomePage() {
 
       {/* BATTERY COUPON REDEMPTION BANNER */}
 
-      <section className="bg-sky-100 px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
+      <section className="bg-white px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
 
         <div
           style={{
@@ -42,7 +50,7 @@ export default function HomePage() {
           <div className="flex flex-col justify-center p-6 sm:p-9">
 
             <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-red-300">
-              GA5 Battery Offer
+              GA5 Special Offer
             </p>
 
             <h2 className="mt-3 text-3xl font-extrabold uppercase leading-tight text-white sm:text-4xl lg:text-5xl">
@@ -92,10 +100,10 @@ export default function HomePage() {
 
           </div>
 
-          <div className={drive.product}>
+          <div className="relative min-h-[210px] overflow-hidden sm:min-h-[280px] md:min-h-full">
 
             <Image
-              src="/images/ga5-battery.webp"
+              src="/images/ga5-interstate.jpg"
               alt="Interstate automotive battery available through GA5 Tire and Battery"
               fill
               sizes="(max-width: 767px) 100vw, 45vw"
@@ -111,7 +119,7 @@ export default function HomePage() {
 
       {/* EMPLOYMENT AND INSTALLER OPPORTUNITIES */}
 
-      <section className="bg-blue-50 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+      <section className="bg-white px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
 
         <div
           style={{
@@ -173,4 +181,3 @@ export default function HomePage() {
     </>
   );
 }
-
