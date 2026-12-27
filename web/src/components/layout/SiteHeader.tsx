@@ -205,15 +205,15 @@ export function SiteHeader() {
           <Link
             href="/"
             aria-label="GA5 Tire and Battery Home"
-            className="justify-self-center lg:shrink-0"
+            className="block aspect-[1774/790] w-[136px] justify-self-center overflow-hidden sm:w-[152px] lg:w-[192px] lg:shrink-0"
           >
             <Image
-              src="/images/ga5-header-logo.png"
+              src="/images/ga5-flame.webp"
               alt="GA5 Tire & Battery Inc."
               width={1774}
               height={887}
-              sizes="(min-width: 1024px) 170px, (min-width: 640px) 128px, 104px"
-              className="h-[3.25rem] w-auto object-contain sm:h-16 lg:h-[5rem]"
+              sizes="(min-width: 1024px) 192px, (min-width: 640px) 152px, 136px"
+              className="block h-auto w-full"
               priority
             />
           </Link>
