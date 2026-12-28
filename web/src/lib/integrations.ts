@@ -5,7 +5,8 @@
  * STRIPE_SECRET_KEY                  — Stripe secret key (sk_...) — server only
  * STRIPE_PRICE_ID                    — Stripe Price id for Checkout (price_...)
  * NEXT_PUBLIC_STRIPE_PAYMENT_LINK    — optional Payment Link URL (https://buy.stripe.com/...)
- * NEXT_PUBLIC_FORMSPREE_ID           — optional override of the Formspree form id
+ * HUBSPOT_SERVICE_KEY                — saves website forms to HubSpot — server only
+ * HUBSPOT_OWNER_ID                   — optional HubSpot user who gets the form emails
  * NEXT_PUBLIC_SITE_URL               — canonical site origin for Stripe redirects
  */
 
@@ -27,15 +28,10 @@ export function getStripePublishableKey(): string | null {
   return key;
 }
 
-/** Public Formspree id. The endpoint is meant to be called from the browser. */
-const defaultFormspreeId = "moewnngd";
-
-export function getFormspreeEndpoint(): string | null {
-  const id = process.env.NEXT_PUBLIC_FORMSPREE_ID?.trim() || defaultFormspreeId;
-  if (id.startsWith("https://formspree.io/")) return id;
-  return `https://formspree.io/f/${id}`;
-}
-
+/**
+ * Website forms post to the site's own /api/crm-lead route, which saves them to HubSpot.
+ * If HubSpot can't take a request, the form itself tells the customer to call.
+ */
 export function formsAreLive(): boolean {
-  return Boolean(getFormspreeEndpoint());
+  return true;
 }

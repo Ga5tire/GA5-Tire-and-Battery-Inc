@@ -11,7 +11,7 @@ To change prices, offers, hours, or other shop text and publish the live site, f
 ```bash
 cd web
 npm install
-cp .env.example .env.local   # optional — add Stripe + Formspree
+cp .env.example .env.local   # optional: add Stripe + HubSpot
 npm run dev
 ```
 
@@ -34,9 +34,10 @@ On macOS, if the default build fails locally, use `npm run build:webpack`.
 | `NEXT_PUBLIC_STRIPE_PAYMENT_LINK` | Payment Link URL (`https://buy.stripe.com/...`) — preferred |
 | `STRIPE_PRICE_ID` | Price id for Checkout when no Payment Link is set (`price_...`) |
 | `NEXT_PUBLIC_SITE_URL` | Canonical origin for Checkout redirects |
-| `NEXT_PUBLIC_FORMSPREE_ID` | Formspree form id — emails request/contact submissions |
+| `HUBSPOT_SERVICE_KEY` | HubSpot service key named "Website forms". Server only, never `NEXT_PUBLIC_` |
+| `HUBSPOT_OWNER_ID` | Optional. HubSpot user who gets the form emails |
 
-Without Formspree, forms still work in **demo mode** (no email). Without a Stripe Payment Link or Price id, the pay button cannot complete Checkout.
+Without `HUBSPOT_SERVICE_KEY`, the forms tell customers to call. Without a Stripe Payment Link or Price id, the pay button cannot complete Checkout.
 
 Add the same keys in **Vercel → Project → Settings → Environment Variables** (Production + Preview), then redeploy.
 
@@ -50,11 +51,15 @@ Add the same keys in **Vercel → Project → Settings → Environment Variables
 5. Set `NEXT_PUBLIC_SITE_URL` to `https://www.ga5tireandbattery.com`
 6. Redeploy
 
-### Formspree setup (2 minutes)
+### Website forms and HubSpot
 
-1. Create a free form at [formspree.io](https://formspree.io)
-2. Point it at the shop email
-3. Set `NEXT_PUBLIC_FORMSPREE_ID` to the form id
+Every form posts to `/api/crm-lead`, which finds or adds the customer in HubSpot, saves the request to their page and creates a follow-up task. HubSpot emails the task to its owner about a minute later.
+
+1. In HubSpot, open **Development → Keys → Service Keys → Website forms**. Click **Show**, then **Copy**
+2. Set `HUBSPOT_SERVICE_KEY` to that key in Vercel for Production and Preview, then redeploy
+3. If the key is ever rotated in HubSpot, paste the new one in the same place
+
+The contact field **Website match** (`website_match`) holds the phone number and name from the form, so a repeat request goes to the same customer. Keep it in HubSpot.
 
 ## Vercel
 
@@ -68,5 +73,6 @@ Add the same keys in **Vercel → Project → Settings → Environment Variables
 - `src/app/` — App Router pages
 - `src/components/` — UI and page sections
 - `src/content/` — Business copy, services, pricing
-- `src/lib/integrations.ts` — Stripe / Formspree helpers
+- `src/lib/integrations.ts` — Stripe and form helpers
+- `src/lib/crmLead.ts` — Saves website forms to HubSpot
 Website maintained by GA5 Tire & Battery Inc.
