@@ -83,7 +83,7 @@ The TireWeb script address is in `web/src/content/tireweb.ts`. Change that file 
 | Setting | Where it lives |
 |---|---|
 | Stripe keys and payment link | Vercel environment variables |
-| Formspree inbox | Already connected. Set `NEXT_PUBLIC_FORMSPREE_ID` in Vercel only to send forms to a different inbox |
+| Website forms | Saved to HubSpot, which emails each request. The key is `HUBSPOT_SERVICE_KEY` in Vercel |
 | Public site address used after Stripe checkout | `NEXT_PUBLIC_SITE_URL` in Vercel, set to `https://www.ga5tireandbattery.com` |
 
 After changing a Vercel environment variable, redeploy from the Vercel dashboard so the live site picks it up. A content edit in GitHub publishes after the commit lands on `main`, when the commit author is allowed to deploy the Vercel project.

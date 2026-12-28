@@ -1,30 +1,24 @@
-import { getFormspreeEndpoint } from "@/lib/integrations";
-
 export type SubmitResult =
-  | { ok: true; mode: "live" | "demo" }
+  | { ok: true; mode: "live" }
   | { ok: false; error: string };
 
-/**
- * Posts form fields to Formspree when configured; otherwise succeeds in demo mode.
- */
+/** Sends a form to the site's own /api/crm-lead route, which saves it to HubSpot. */
 export async function submitLeadForm(
   fields: Record<string, string>,
 ): Promise<SubmitResult> {
-  const endpoint = getFormspreeEndpoint();
-
-  if (!endpoint) {
-    return { ok: true, mode: "demo" };
-  }
-
   try {
-    const response = await fetch(endpoint, {
+    const response = await fetch("/api/crm-lead", {
       method: "POST",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(fields),
     });
+
+    if (response.status === 422) {
+      return {
+        ok: false,
+        error: "Please check your phone number or email and try again.",
+      };
+    }
 
     if (!response.ok) {
       return {
