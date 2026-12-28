@@ -59,6 +59,8 @@ Every form posts to `/api/crm-lead`, which finds or adds the customer in HubSpot
 2. Set `HUBSPOT_SERVICE_KEY` to that key in Vercel for Production and Preview, then redeploy
 3. If the key is ever rotated in HubSpot, paste the new one in the same place
 
+The contact field **Website match** (`website_match`) holds the phone number and name from the form, so a repeat request goes to the same customer. Keep it in HubSpot.
+
 ## Vercel
 
 - **Root Directory:** `web`

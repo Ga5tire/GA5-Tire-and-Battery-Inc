@@ -20,7 +20,16 @@ export async function submitLeadForm(
       };
     }
 
-    if (!response.ok) {
+    if (response.status === 413) {
+      return {
+        ok: false,
+        error: "Your message is too long to send. Please shorten it and try again.",
+      };
+    }
+
+    // Only the form route's own answer counts as sent.
+    const result = await response.json().catch(() => null);
+    if (!response.ok || result?.ok !== true) {
       return {
         ok: false,
         error: "Could not send right now. Please call us instead.",

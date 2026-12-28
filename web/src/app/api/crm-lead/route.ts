@@ -36,8 +36,8 @@ export async function POST(request: Request) {
   }
 
   try {
-    const { saved } = await saveLead(lead, token, { ownerId: process.env.HUBSPOT_OWNER_ID?.trim() });
-    return saved ? reply(true, 200) : reply(false, 422);
+    const result = await saveLead(lead, token, { ownerId: process.env.HUBSPOT_OWNER_ID?.trim() });
+    return result.saved ? reply(true, 200) : reply(false, result.status);
   } catch (error) {
     console.error("crm-lead:", error instanceof Error ? error.message : error);
     return reply(false, 502);
