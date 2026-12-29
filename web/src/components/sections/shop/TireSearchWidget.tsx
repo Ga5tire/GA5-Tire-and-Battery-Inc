@@ -8,6 +8,7 @@ import {
   tireWidgetScriptUrl,
 } from "@/content/tireweb";
 import { OPEN_CART_KEY, openTireCart } from "@/lib/tireCart";
+import { limitTireDelivery } from "@/lib/tireDelivery";
 
 const LOAD_TIMEOUT_MS = 15000;
 
@@ -146,6 +147,20 @@ export function TireSearchWidget({ brandId, brandName }: TireSearchWidgetProps) 
       }
     };
   }, [brandId]);
+
+  // TireWeb redraws the checkout at every step, so keep watching.
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const limit = () => limitTireDelivery(el);
+    const observer = new MutationObserver(limit);
+
+    observer.observe(el, { childList: true, subtree: true });
+    limit();
+
+    return () => observer.disconnect();
+  }, []);
 
   const showLoading = !loaded && !failed;
   const showFallback = failed && !loaded;

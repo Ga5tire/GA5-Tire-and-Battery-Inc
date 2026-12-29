@@ -127,7 +127,7 @@ export default function FaqPage() {
           <div className="px-5 py-5 text-center">
 
             <h2 className="font-display text-sm font-extrabold uppercase text-accent">
-              Nationwide Shopping
+              Online Shopping
             </h2>
 
             <p className="mt-2 text-lg font-extrabold text-primary">

@@ -6,12 +6,12 @@ import { useEffect, useRef, useState } from "react";
 // Recheck all six retail listings in TireWeb before changing this date.
 const expires = Date.parse("2026-12-27T01:30:00Z") + 7 * 86400000;
 const tires = [
-  ["ER800190", "Advanta", "ER-800", "205/55R16", "91V", 8100, 34271],
-  ["1951346550", "Advanta", "HPZ-02", "205/55R16", "91W", 8100, 35441],
-  ["217018", "Kenda", "Kenetica Touring A/S", "205/55R16", "91H", 8627, 27630],
   ["2361913", "Kumho", "Solus TA11", "205/55R16", "91V", 8899, 17717],
-  ["ER800280", "Advanta", "ER-800", "225/45R17", "94W XL", 9500, 34271],
+  ["2361853", "Kumho", "Solus TA11", "225/65R17", "102V", 10664, 17717],
   ["2361883", "Kumho", "Solus TA11", "235/65R17", "104V", 11879, 17717],
+  ["2285553", "Kumho", "Solus TA51A", "225/65R17", "102H", 16497, 35095],
+  ["2360763", "Kumho", "Solus 4S HA32 SUV", "225/65R17", "106V", 17278, 36251],
+  ["T432556", "Nokian", "Remedy WRG5", "225/65R17", "106H", 21177, 36088],
 ] as const;
 
 export function FeaturedTires() {
@@ -58,7 +58,7 @@ export function FeaturedTires() {
           {tires.map(([sku,brand,model,size,rating,cents,image]) => (
             <li key={sku} className="snap-start rounded-lg bg-white text-primary">
               <a href="#tire-search" className="flex h-full flex-col rounded-lg p-2.5 focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-accent sm:p-4">
-                <Image src={"/images/tire-" + image + ".jpg"} alt="" loading={sku === "ER800190" || sku === "1951346550" ? "eager" : "lazy"} unoptimized width={210} height={210}
+                <Image src={"/images/tire-" + image + ".jpg"} alt="" loading={sku === "2361913" || sku === "2361853" ? "eager" : "lazy"} unoptimized width={210} height={210}
                   className="h-24 w-full object-contain sm:h-36" onError={event => { event.currentTarget.style.visibility = "hidden"; }} />
                 <span className="mt-2 text-xs font-extrabold uppercase tracking-wider text-accent">{brand}</span>
                 <h3 className="mb-2 text-lg font-extrabold leading-tight sm:text-xl">{model}</h3>

@@ -684,7 +684,7 @@ export default function DealsPage() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
 
           <img
-            src="/images/Nationwide Tire Delivery at Your Door.png"
+            src="/images/Tire Delivery on the Front Porch.png"
             alt="Convenient tire delivery"
             className="w-full rounded-2xl object-cover"
             loading="lazy"

@@ -146,7 +146,7 @@ export function SiteFooter() {
               </p>
 
               <p className="mt-1 text-sm text-[#DCE5F0]">
-                Serving customers nationwide.
+                Serving customers in the lower 48 states.
               </p>
 
             </div>

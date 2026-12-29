@@ -157,7 +157,7 @@ export const pageSeo = {
   about: {
     title: "About",
     description:
-      "Shop tires online nationwide or request battery installation in eligible areas.",
+      "Shop tires online with delivery in the lower 48 states, or request battery installation in eligible areas.",
     path: "/about",
     keywords: [
       ...defaultKeywords,

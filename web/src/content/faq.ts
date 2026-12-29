@@ -22,7 +22,7 @@ export const faqSections: readonly {
       {
         question: "Who is GA5 Tire & Battery?",
         answer:
-          "GA5 Tire & Battery Inc. is a nationwide online tire and battery retailer based in Metro Detroit, Michigan. We offer competitive pricing, leading automotive brands, personalized customer support and convenient mobile battery installation in select service areas.",
+          "GA5 Tire & Battery Inc. is an online tire and battery retailer based in Metro Detroit, Michigan. We offer competitive pricing, leading automotive brands, personalized customer support and convenient mobile battery installation in select service areas.",
       },
       {
         question: "Why should I shop with GA5?",
@@ -37,7 +37,7 @@ export const faqSections: readonly {
       {
         question: "Do I have to live in Michigan to shop with GA5?",
         answer:
-          "No. Customers nationwide can purchase eligible products for delivery. Our mobile battery installation services are available in select Metro Detroit communities.",
+          "No. Customers anywhere in the lower 48 states can purchase eligible products for delivery. Our mobile battery installation services are available in select Metro Detroit communities.",
       },
     ],
   },
@@ -47,7 +47,7 @@ export const faqSections: readonly {
       {
         question: "What tire brands do you carry?",
         answer:
-          "Our selection includes leading brands such as Michelin, Goodyear, Bridgestone, Continental, Pirelli, Cooper, Hankook, Kumho, General Tire, Falken and Dunlop, subject to availability. We offer options across different budgets and driving needs.",
+          "Our online selection currently includes Kumho, Nokian and Yokohama, subject to availability. We offer options across different budgets and driving needs.",
       },
       {
         question: "How do I find the correct tire size for my vehicle?",
