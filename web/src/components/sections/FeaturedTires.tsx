@@ -4,14 +4,14 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 // Recheck all six retail listings in TireWeb before changing this date.
-const expires = Date.parse("2026-12-27T01:30:00Z") + 7 * 86400000;
+const expires = Date.parse("2026-12-29T21:24:00Z") + 7 * 86400000;
 const tires = [
-  ["2361913", "Kumho", "Solus TA11", "205/55R16", "91V", 8899, 17717],
-  ["2361853", "Kumho", "Solus TA11", "225/65R17", "102V", 10664, 17717],
-  ["2361883", "Kumho", "Solus TA11", "235/65R17", "104V", 11879, 17717],
-  ["2285553", "Kumho", "Solus TA51A", "225/65R17", "102H", 16497, 35095],
-  ["2360763", "Kumho", "Solus 4S HA32 SUV", "225/65R17", "106V", 17278, 36251],
-  ["T432556", "Nokian", "Remedy WRG5", "225/65R17", "106H", 21177, 36088],
+  ["2361913", "Kumho", "Solus TA11", "205/55R16", "91V", 10323, 17717],
+  ["2361853", "Kumho", "Solus TA11", "225/65R17", "102V", 12202, 17717],
+  ["2361883", "Kumho", "Solus TA11", "235/65R17", "104V", 13088, 17717],
+  ["2285553", "Kumho", "Solus TA51A", "225/65R17", "102H", 17098, 35095],
+  ["2360763", "Kumho", "Solus 4S HA32 SUV", "225/65R17", "106V", 17658, 36251],
+  ["T432556", "Nokian", "Remedy WRG5", "225/65R17", "106H", 21430, 36088],
 ] as const;
 
 export function FeaturedTires() {
