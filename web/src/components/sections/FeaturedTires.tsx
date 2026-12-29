@@ -73,7 +73,7 @@ export function FeaturedTires() {
         </ul>
         <p className="mt-2 text-sm text-white/90">
           {fresh && "Prices and availability may change. "}Select Shop Tires, then enter your vehicle or size to check fit and current pricing.
-          Free nationwide shipping on eligible tires.
+          Free shipping to the lower 48 states on eligible tires.
         </p>
       </div>
     </section>

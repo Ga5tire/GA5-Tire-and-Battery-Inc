@@ -10,7 +10,7 @@ const footerColumns = [
       { label: "Shop Batteries", href: "/shop/batteries" },
       { label: "Deals & Rebates", href: "/deals" },
       {
-        label: "Free Nationwide Tire Shipping",
+        label: "Free Tire Shipping, Lower 48 States",
         href: "/shop/tires",
       },
     ],
@@ -73,7 +73,7 @@ export function SiteFooter() {
           <div>
 
             <p className="text-base font-extrabold uppercase text-white">
-              Free Nationwide Tire Shipping
+              Free Tire Shipping, Lower 48 States
             </p>
 
             <p className="mt-1 text-sm text-white">
@@ -135,8 +135,8 @@ export function SiteFooter() {
               <p className="mt-4 max-w-xl text-base leading-relaxed text-[#DCE5F0]">
                 Your online destination for quality tires and
                 automotive batteries. Shop competitive prices,
-                manufacturer rebates, and free nationwide shipping
-                on eligible tire orders. Enjoy convenient mobile
+                manufacturer rebates, and free shipping to the lower
+                48 states on eligible tire orders. Enjoy convenient mobile
                 battery installation in select areas
                 throughout Metro Detroit.
               </p>

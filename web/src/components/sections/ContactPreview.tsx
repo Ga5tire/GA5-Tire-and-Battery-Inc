@@ -56,7 +56,7 @@ export function ContactPreview() {
 
       <div className="flex min-h-[220px] flex-col justify-center rounded-xl border border-primary/10 bg-surface-muted p-6">
   <h3 className="text-lg font-bold text-primary">
-    Nationwide Tire Delivery
+    Tire Delivery, Lower 48 States
   </h3>
   <p className="mt-2 text-sm text-muted">
     Shop tires online and have them delivered straight to your door.

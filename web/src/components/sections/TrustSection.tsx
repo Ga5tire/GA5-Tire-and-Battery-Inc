@@ -5,9 +5,9 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 
 const trustPoints = [
   {
-    title: "Nationwide Tire Delivery",
+    title: "Tire Delivery, Lower 48 States",
     description:
-    "Shop tires online and have them delivered straight to your door, wherever you are in the United States.", 
+    "Shop tires online and have them delivered straight to your door anywhere in the lower 48 states.", 
   },
   {
     title: "Knowledgeable Customer Support",
@@ -26,7 +26,7 @@ export function TrustSection() {
     <Section muted id="trust">
       <SectionHeader
        title="Why Shop With GA5?"
-        subtitle="Quality products, convenient online shopping, nationwide tire delivery, and local installation options."
+        subtitle="Quality products, convenient online shopping, tire delivery in the lower 48 states, and local installation options."
         align="center"
         className="mx-auto"
       />

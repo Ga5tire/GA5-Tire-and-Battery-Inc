@@ -58,7 +58,7 @@ const tireFaqs = [
   {
     question: "Do you offer free tire shipping?",
     answer:
-      "Free nationwide shipping is available on eligible tire orders. Confirm shipping eligibility and any applicable charges before completing your purchase.",
+      "Free shipping to the lower 48 states is available on eligible tire orders. Confirm shipping eligibility and any applicable charges before completing your purchase.",
   },
   {
     question: "Can you install my new tires at my home?",
@@ -112,7 +112,7 @@ export default async function ShopTiresPage({
             </p>
 
             <p className="mt-4 text-lg font-bold text-white">
-              Nationwide delivery. Arrange tire installation separately.
+              Delivery in the lower 48 states. Arrange tire installation separately.
               More ways to save.
             </p>
 
@@ -151,7 +151,7 @@ export default async function ShopTiresPage({
         style={{ background: "#CF1235", color: "#FFFFFF" }}
       >
         <h2 className="text-2xl font-black uppercase text-white sm:text-3xl">
-          FREE NATIONWIDE TIRE SHIPPING
+          FREE TIRE SHIPPING IN THE LOWER 48 STATES
         </h2>
 
         <p className="mt-2 text-base font-medium text-white sm:text-lg">

@@ -6,7 +6,7 @@ export const site = {
     "Shop Tires & Batteries Online. Delivered to Your Door.",
 
   description:
-    "GA5 Tire & Battery Inc. is an online tire and automotive battery retailer offering nationwide tire delivery and convenient mobile battery installation in select areas. Shop leading brands, explore manufacturer rebates, and enjoy the convenience of shopping from home.",
+    "GA5 Tire & Battery Inc. is an online tire and automotive battery retailer offering tire delivery in the lower 48 states and convenient mobile battery installation in select areas. Shop leading brands, explore manufacturer rebates, and enjoy the convenience of shopping from home.",
 
   locationLabel: "Dearborn, Michigan",
   baseCity: "Dearborn",
@@ -221,7 +221,7 @@ export const homeHowItWorks = [
 
 export const homeTrustPoints = [
   {
-    title: "Nationwide Tire Delivery",
+    title: "Tire Delivery, Lower 48 States",
     detail: "Straight to Your Door",
   },
   {

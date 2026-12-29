@@ -175,12 +175,12 @@ export const faqSections: readonly {
       {
         question: "Where do you ship?",
         answer:
-          "GA5 offers nationwide shipping on eligible tire orders. Please contact us to confirm battery delivery availability for your location.",
+          "GA5 ships eligible tire orders to the lower 48 states. We can’t ship tires to Alaska, Hawaii or PO boxes. Please contact us to confirm battery delivery availability for your location.",
       },
       {
         question: "How much does shipping cost?",
         answer:
-          "GA5 offers free nationwide tire shipping on eligible tire orders. Battery shipping and other delivery costs may vary. Review your order details before completing your purchase.",
+          "GA5 offers free tire shipping to the lower 48 states on eligible tire orders. Battery shipping and other delivery costs may vary. Review your order details before completing your purchase.",
       },
       {
         question: "How long will my order take to arrive?",
