@@ -4,6 +4,7 @@
  * tireWebId is the TireWeb brand filter value for this store.
  */
 /**
+ * Yokohama needs no approval, but only sells through shops whose main business is installing tires.
  * Set cleared to true once the manufacturer approves GA5 to sell the brand online,
  * and have TireWeb show it in the store at the same time.
  */
@@ -17,7 +18,7 @@ const brands = [
   { name: "Hankook", slug: "hankook", tireWebId: 8, cleared: false, logo: "/images/brands/hankook.png" },
   { name: "Kumho", slug: "kumho", tireWebId: 20, cleared: true, logo: "/images/brands/kumho.png" },
   { name: "Nokian", slug: "nokian", tireWebId: 13, cleared: true, logo: "/images/brands/nokian.png" },
-  { name: "Yokohama", slug: "yokohama", tireWebId: 21, cleared: true, logo: "/images/brands/yokohama.png" },
+  { name: "Yokohama", slug: "yokohama", tireWebId: 21, cleared: false, logo: "/images/brands/yokohama.png" },
   { name: "General Tire", slug: "general", tireWebId: 10, cleared: false, logo: "/images/brands/general.png" },
   { name: "Falken", slug: "falken", tireWebId: 25, cleared: false, logo: "/images/brands/falken.png" },
   { name: "Dunlop", slug: "dunlop", tireWebId: 7, cleared: false, logo: "/images/brands/dunlop.png" },

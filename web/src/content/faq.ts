@@ -47,7 +47,7 @@ export const faqSections: readonly {
       {
         question: "What tire brands do you carry?",
         answer:
-          "Our online selection currently includes Kumho, Nokian and Yokohama, subject to availability. We offer options across different budgets and driving needs.",
+          "Our online selection currently includes Kumho and Nokian, subject to availability. We offer options across different budgets and driving needs.",
       },
       {
         question: "How do I find the correct tire size for my vehicle?",
