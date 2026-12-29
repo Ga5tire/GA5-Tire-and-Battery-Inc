@@ -46,7 +46,7 @@ export function PricingList() {
             </Link>
 
             <p className="mt-3 text-sm font-semibold text-[#B91030]">
-              Free Nationwide Tire Shipping
+              Free Tire Shipping, Lower 48 States
             </p>
           </div>
 

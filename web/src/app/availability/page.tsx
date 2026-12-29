@@ -454,7 +454,7 @@ export default async function AvailabilityPage({
             </h2>
 
             <p className="mt-3 max-w-2xl leading-relaxed text-white/90">
-              GA5 ships eligible tire orders nationwide. Contact an independent installer directly for tire installation.
+              GA5 ships eligible tire orders to the lower 48 states. Contact an independent installer directly for tire installation.
             </p>
 
           </div>

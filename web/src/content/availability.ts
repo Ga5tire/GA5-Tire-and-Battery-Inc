@@ -45,7 +45,7 @@ export const availabilityCopy = {
     "Let's explore your installation options",
 
   outsideBody:
-    "This ZIP code isn't in our confirmed direct-service coverage list. Ask GA5 whether extended travel for battery installation is available. You can still shop tires online with nationwide delivery.",
+    "This ZIP code isn't in our confirmed direct-service coverage list. Ask GA5 whether extended travel for battery installation is available. You can still shop tires online with delivery in the lower 48 states.",
 
   reviewTitle:
     "Let's confirm your exact location",

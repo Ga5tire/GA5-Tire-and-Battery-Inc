@@ -140,15 +140,15 @@ export function ServiceAreaSection() {
           <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-white/90">
             Our mobile installation coverage does not limit
             your ability to shop for tires online. Free
-            nationwide shipping is available on eligible
-            tire orders.
+            shipping to the lower 48 states is available on
+            eligible tire orders.
           </p>
 
           <Link
             href="/shop/tires"
             className="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-extrabold text-accent transition hover:bg-slate-100"
           >
-            Shop Tires Nationwide
+            Shop Tires Online
           </Link>
 
         </div>

@@ -19,7 +19,7 @@ export function HomeCTA() {
             Shop Tires & Batteries With Confidence
           </h2>
           <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-muted sm:text-lg">
-            Shop quality tires and automotive batteries online. Enjoy nationwide tire delivery and convenient mobile installation in select areas.
+            Shop quality tires and automotive batteries online. Enjoy tire delivery in the lower 48 states and convenient mobile installation in select areas.
           </p>
           <a
             href={site.phoneHref}

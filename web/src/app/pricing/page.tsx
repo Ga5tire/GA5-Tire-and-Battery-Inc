@@ -179,7 +179,7 @@ export default function PricingPage() {
             <div className="mt-8 border-t border-white/20 pt-6">
 
               <p className="text-xl font-black uppercase text-[#FF6478]">
-                Free Nationwide Tire Shipping
+                Free Tire Shipping, Lower 48 States
               </p>
 
               <p className="mt-3 text-sm text-white/90">
