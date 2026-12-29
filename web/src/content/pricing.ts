@@ -298,7 +298,7 @@ export const pricingFaqs = [
   {
     question: "Does GA5 offer free tire shipping?",
     answer:
-      "GA5 offers free nationwide shipping on eligible tire orders. Mobile installation is a separate service available in select Metro Detroit, Michigan areas.",
+      "GA5 offers free shipping to the lower 48 states on eligible tire orders. Mobile installation is a separate service available in select Metro Detroit, Michigan areas.",
   },
   {
     question: "Are manufacturer rebates included in the advertised price?",

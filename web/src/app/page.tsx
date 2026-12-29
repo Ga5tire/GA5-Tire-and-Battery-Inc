@@ -145,7 +145,7 @@ export default function HomePage() {
         <h2 className="mb-3 text-3xl font-extrabold uppercase">Shopping questions</h2>
         {[
           ["Where can I find my tire size?", "Check the sticker inside the driver’s door. In tire search, choose By Size and enter the width, aspect ratio and rim diameter."],
-          ["Can I have tires shipped to my home?", "Yes. Eligible tires ship free nationwide. Confirm delivery availability for your address at checkout."],
+          ["Can I have tires shipped to my home?", "Yes. Eligible tires ship free in the lower 48 states. We can’t ship to Alaska, Hawaii or PO boxes."],
           ["Who installs my tires?", "You choose an independent installer and pay them directly. Call ahead to confirm they accept tires purchased online."],
         ].map(([question, answer]) => (
           <details key={question} className="border-b border-primary/15">

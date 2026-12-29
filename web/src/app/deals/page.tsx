@@ -196,7 +196,7 @@ export default function DealsPage() {
         style={{ background: "#CF1235", color: "#FFFFFF" }}
       >
         <h2 className="text-2xl font-black uppercase text-white sm:text-3xl">
-          FREE NATIONWIDE TIRE SHIPPING
+          FREE TIRE SHIPPING IN THE LOWER 48 STATES
         </h2>
 
         <p className="mt-2 text-base font-medium text-white sm:text-lg">
@@ -685,7 +685,7 @@ export default function DealsPage() {
 
           <img
             src="/images/Nationwide Tire Delivery at Your Door.png"
-            alt="Convenient nationwide tire delivery"
+            alt="Convenient tire delivery"
             className="w-full rounded-2xl object-cover"
             loading="lazy"
           />
@@ -701,7 +701,7 @@ export default function DealsPage() {
 
             <p className="mt-5 text-lg leading-relaxed text-[#DCE5F0]">
               Shop online without visiting a traditional tire store.
-              Enjoy free nationwide shipping on eligible tire orders,
+              Enjoy free shipping to the lower 48 states on eligible tire orders,
               or request mobile battery installation in
               select Metro Detroit areas.
             </p>

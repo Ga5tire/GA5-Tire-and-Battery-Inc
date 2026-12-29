@@ -30,7 +30,7 @@ export function HomeTireSearch() {
             <div className="hidden lg:block mt-6 space-y-3 text-sm font-semibold sm:text-base">
 
               <p>✓ Shop leading tire brands</p>
-              <p>✓ Free nationwide tire shipping on eligible orders</p>
+              <p>✓ Free tire shipping to the lower 48 states on eligible orders</p>
               <p><Link className="underline" href="/installers">Find independent tire installers →</Link></p>
               <p>✓ Current manufacturer rebates and offers</p>
 

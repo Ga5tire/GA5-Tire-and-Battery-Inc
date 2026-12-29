@@ -36,12 +36,12 @@ const homeQuestions = [
   {
     question: "Do You Offer Free Shipping?",
     answer:
-      "Yes! We offer free nationwide shipping on eligible tire orders. Shipping eligibility is subject to your delivery location and order details.",
+      "Yes! We offer free shipping to the lower 48 states on eligible tire orders. Shipping eligibility is subject to your delivery location and order details.",
   },
   {
     question: "Where Do You Deliver?",
     answer:
-      "We offer nationwide tire delivery straight to your door. Mobile tire and battery installation is available in select areas throughout Metro Detroit, Michigan.",
+      "We offer tire delivery straight to your door in the lower 48 states. Mobile tire and battery installation is available in select areas throughout Metro Detroit, Michigan.",
   },
   {
     question: "How Do I Check Installation Availability?",
@@ -146,7 +146,7 @@ export function HomeHowItWorks() {
             </svg>
 
             <h3 className="font-display text-2xl font-extrabold uppercase italic sm:text-3xl lg:text-4xl">
-              FREE Nationwide Tire Shipping
+              FREE Tire Shipping, Lower 48 States
             </h3>
 
           </div>
@@ -174,7 +174,7 @@ export function HomeHowItWorks() {
 
             <Image
               src="/images/Nationwide Tire Delivery at Your Door.png"
-              alt="Nationwide tire delivery"
+              alt="Tire delivery"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover object-center"
@@ -190,7 +190,7 @@ export function HomeHowItWorks() {
           <div className="flex flex-1 flex-col p-6">
 
             <h3 className="font-display text-xl font-extrabold uppercase text-primary lg:text-2xl">
-              Free Nationwide Tire Delivery
+              Free Tire Delivery, Lower 48 States
             </h3>
 
             <p className="mt-3 flex-1 text-base leading-relaxed text-muted">

@@ -174,7 +174,7 @@ function FreeShippingLink({
               : "block text-[11px] font-bold leading-tight text-primary"
           }
         >
-          Nationwide Tire Delivery
+          Tires, Lower 48 States
         </span>
 
         <span className="block text-[9px] font-medium leading-tight text-muted">

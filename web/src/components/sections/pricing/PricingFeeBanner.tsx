@@ -146,7 +146,7 @@ export function PricingFeeBanner() {
             <div className="mt-5 rounded-lg bg-[#0B1D35] px-5 py-3">
 
               <p className="text-sm font-extrabold uppercase text-white sm:text-base">
-                FREE NATIONWIDE TIRE SHIPPING
+                FREE TIRE SHIPPING IN THE LOWER 48 STATES
               </p>
 
             </div>
@@ -192,7 +192,7 @@ export function PricingFeeBanner() {
 
                 <li className="flex items-start gap-3">
                   <span className="font-black text-[#CF1235]">✓</span>
-                  Free nationwide tire shipping
+                  Free tire shipping to the lower 48 states
                 </li>
 
               </ul>
