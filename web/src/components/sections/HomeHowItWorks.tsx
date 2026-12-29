@@ -22,7 +22,7 @@ const steps = [
     step: 3,
     title: "Choose Delivery",
     description: "Choose free eligible tire shipping or available mobile installation.",
-    image: "/images/Nationwide Tire Delivery at Your Door.png",
+    image: "/images/Tire Delivery on the Front Porch.png",
   },
   {
     step: 4,
@@ -173,7 +173,7 @@ export function HomeHowItWorks() {
           <div className="relative h-[220px] w-full sm:h-[280px]">
 
             <Image
-              src="/images/Nationwide Tire Delivery at Your Door.png"
+              src="/images/Tire Delivery on the Front Porch.png"
               alt="Tire delivery"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"

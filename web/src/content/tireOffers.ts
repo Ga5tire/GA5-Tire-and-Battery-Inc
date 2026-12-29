@@ -17,6 +17,8 @@ export const tireOffers = [
   {
     id: "continental-200",
     brand: "Continental",
+    // Continental hasn't approved GA5 to sell online yet.
+    cleared: false,
     logo: "/images/brands/continental.png",
 
     title: "Up to $200 back",
@@ -52,6 +54,7 @@ export function getActiveTireOffers() {
 
   return tireOffers.filter(
     (offer) =>
+      offer.cleared &&
       offer.startsOn <= today &&
       today <= offer.endsOn,
   );
