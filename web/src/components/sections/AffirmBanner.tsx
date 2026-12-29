@@ -3,10 +3,13 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 
+// Affirm is switched off in the TireWeb checkout. Change this to true once it works there again.
+const AFFIRM_AT_CHECKOUT: boolean = false;
+
 // The homepage has its own placement directly below the brand list.
 export function AffirmBanner({ home = false }: { home?: boolean }) {
   const path = usePathname();
-  if (home !== (path === "/")) return null;
+  if (!AFFIRM_AT_CHECKOUT || home !== (path === "/")) return null;
 
   return (
     <aside aria-label="Affirm payment options" className="border-t-4 border-accent bg-primary px-4 py-6 text-white md:py-9">
